@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { isScored, rewardScore, verdictFromScores, type VerdictKey } from '~/lib/rubric';
+import { stopVideoFor } from '~/data/stops';
 
 export type Site = CollectionEntry<'sites'>;
 
@@ -33,6 +34,20 @@ export function groupSites(sites: Site[]): { group: string | null; sites: Site[]
     .map(([group, list]) => ({ group, sites: list.sort((a, b) => a.data.title.localeCompare(b.data.title)) }));
 }
 
+/**
+ * The videos to show for a site: its own, or, if it has none, its stop's shared film
+ * (src/data/stops.ts), starting at this site's part if `stopVideoStart` is set.
+ */
+export function videosFor(site: Site): Site['data']['videos'] {
+  const d = site.data;
+  if (d.videos.length) return d.videos;
+  const v = stopVideoFor(d.region, d.group);
+  return v ? [{ id: v.id, year: v.year, label: v.label, start: d.stopVideoStart ?? undefined }] : [];
+}
+
+/** True when the site is showing its stop's shared film rather than footage of its own. */
+export const usesStopVideo = (site: Site) => site.data.videos.length === 0 && videosFor(site).length > 0;
+
 export const watchUrl = (id: string, start?: number) =>
   `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ''}`;
 
@@ -59,7 +74,7 @@ export function cardData(site: Site) {
     timeNeeded: d.timeNeeded ?? '',
     gettingThere: d.gettingThere ?? '',
     tip: d.tip ?? '',
-    thumb: d.videos[0] ? thumbUrl(d.videos[0].id) : null,
+    thumb: videosFor(site)[0] ? thumbUrl(videosFor(site)[0].id) : null,
     draft: d.draft,
   };
 }

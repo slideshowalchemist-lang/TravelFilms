@@ -9,10 +9,9 @@ draft: true            # set to false when the card is ready to publish
 lastVisited: ""        # e.g. "2026-10"
 timeNeeded: "0.3–0.5 hrs"   # rough placeholder, confirm
 summary: "A rock-cut temple originally at Garf Hussien; only its forecourt was salvageable during the rescue campaign and was relocated here — the rest remains submerged."
-videos: []             # no footage yet
+videos: []             # uses the shared New Kalabsha film (src/data/stops.ts)
+stopVideoStart:         # seconds where this site starts in that film, e.g. 95 (optional)
 ---
-
-<!-- FROM OLD SHELL: Footage gap flagged in mapping — no current footage. -->
 
 ## What it's like to be there
 

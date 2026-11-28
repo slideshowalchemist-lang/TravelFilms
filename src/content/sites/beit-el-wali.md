@@ -9,10 +9,9 @@ draft: true            # set to false when the card is ready to publish
 lastVisited: ""        # e.g. "2026-10"
 timeNeeded: "0.3–0.5 hrs"   # rough placeholder, confirm
 summary: "A small rock-cut temple of Ramesses II, moved to sit beside Kalabsha Temple — known for vivid battle reliefs depicting campaigns in Nubia and Syria."
-videos: []             # no footage yet
+videos: []             # uses the shared New Kalabsha film (src/data/stops.ts)
+stopVideoStart:         # seconds where this site starts in that film, e.g. 95 (optional)
 ---
-
-<!-- FROM OLD SHELL: Footage gap flagged in mapping — no current footage. -->
 
 ## What it's like to be there
 

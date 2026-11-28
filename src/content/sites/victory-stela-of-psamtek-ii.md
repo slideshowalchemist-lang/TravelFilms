@@ -9,7 +9,8 @@ draft: true            # set to false when the card is ready to publish
 lastVisited: ""        # e.g. "2026-10"
 timeNeeded: ""
 summary: ""
-videos: []
+videos: []             # uses the shared New Kalabsha film (src/data/stops.ts)
+stopVideoStart:         # seconds where this site starts in that film, e.g. 95 (optional)
 ---
 
 <!-- NEW CARD: added for the New Kalabsha stop. Summary still to write. -->
