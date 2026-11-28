@@ -2,7 +2,8 @@
 import Layout from '~/layouts/TripPassLayout.astro';
 import SiteRow from '~/components/trip-pass/SiteRow.astro';
 import { regionBySlug } from '~/data/regions';
-import { getSites, groupSites } from '~/lib/sites';
+import { getSites, groupSites, thumbUrl, watchUrl } from '~/lib/sites';
+import { stopVideoFor } from '~/data/stops';
 
 // Rendered on request so the owner-preview lock (src/middleware.ts) applies.
 export const prerender = false;
@@ -25,6 +26,23 @@ const groups = groupSites(sites);
     groups.map(({ group, sites }) => (
       <section>
         {group && <h2 class="group">{group}</h2>}
+        {(() => {
+          const film = stopVideoFor(region.slug, group);
+          return (
+            film && (
+              <a class="stop-film card" href={watchUrl(film.id)} target="_blank" rel="noopener">
+                <span class="img">
+                  <img src={thumbUrl(film.id)} alt={`${group} film`} loading="lazy" />
+                  <span class="play" aria-hidden="true">▶</span>
+                </span>
+                <span class="film-text">
+                  <strong>Watch the {group} film</strong>
+                  <span>One film covers all {sites.length} sites at this stop{film.year ? ` · ${film.year}` : ''}</span>
+                </span>
+              </a>
+            )
+          );
+        })()}
         {sites.map((s) => (
           <SiteRow site={s} />
         ))}
@@ -57,6 +75,58 @@ const groups = groupSites(sites);
     font-size: 1.2rem !important;
     padding-bottom: 6px;
     border-bottom: 2px solid var(--gold);
+  }
+  .stop-film {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-top: 12px;
+    padding: 12px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--gold);
+  }
+  .stop-film .img {
+    position: relative;
+    flex: 0 0 200px;
+    aspect-ratio: 16/9;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--lapis-dark);
+  }
+  .stop-film img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .stop-film .play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: rgba(30, 26, 23, 0.82);
+    color: var(--gold-bright);
+    display: grid;
+    place-items: center;
+  }
+  .film-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .film-text strong {
+    color: var(--lapis);
+    font-size: 1rem;
+  }
+  @media (max-width: 520px) {
+    .stop-film .img {
+      flex-basis: 120px;
+    }
   }
   .cta {
     margin-top: 44px;
