@@ -112,8 +112,6 @@ const siteCollection = defineCollection({
         })
       )
       .default([]),
-    /** Where this site starts (seconds) in its stop's shared film (src/data/stops.ts). Optional. */
-    stopVideoStart: z.number().int().nullish(),
   }),
 });
 
