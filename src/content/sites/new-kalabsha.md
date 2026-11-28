@@ -6,6 +6,7 @@ scores: {}              # one set of scores for the whole stop, e.g. { scale: 4,
 free: false
 draft: true            # set to false when the card is ready to publish
 lastVisited: ""        # e.g. "2026-10"
+thumbnail: "/trip-pass/thumbs/new-kalabsha.jpg"
 timeNeeded: "1.5–2 hrs"   # rough placeholder (the six sites added together), confirm
 summary: "Six relocated Nubian monuments gathered on one island beside the High Dam: Kalabsha Temple, Beit el-Wali, the Temple of Ptah from Garf Hussein, the Victory Stela of Psamtek II, the Kiosk of Qertassi and Dedun — all saved from the rising waters of Lake Nasser by the UNESCO Nubian rescue campaign."
 videos: []             # one film for the whole stop, e.g. [{ id: "YOUTUBE_ID", year: 2026 }]

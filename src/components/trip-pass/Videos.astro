@@ -2,17 +2,17 @@
 import type { Site } from '~/lib/sites';
 import { thumbUrl, watchUrl } from '~/lib/sites';
 
-interface Props { videos: Site['data']['videos']; title: string }
-const { videos, title } = Astro.props;
+interface Props { videos: Site['data']['videos']; title: string; thumbnail?: string }
+const { videos, title, thumbnail } = Astro.props;
 // Newest footage first.
 const sorted = [...videos].sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 ---
 {sorted.length > 0 && (
   <div class="videos">
-    {sorted.map((v) => (
+    {sorted.map((v, i) => (
       <a class="video" href={watchUrl(v.id, v.start)} target="_blank" rel="noopener">
         <span class="img">
-          <img src={thumbUrl(v.id)} alt={`${title} footage${v.year ? `, ${v.year}` : ''}`} loading="lazy" />
+          <img src={i === 0 && thumbnail ? thumbnail : thumbUrl(v.id)} alt={`${title} footage${v.year ? `, ${v.year}` : ''}`} loading="lazy" />
           <span class="play" aria-hidden="true">▶</span>
         </span>
         <span class="caption">

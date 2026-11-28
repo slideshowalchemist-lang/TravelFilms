@@ -38,6 +38,10 @@ export const watchUrl = (id: string, start?: number) =>
 
 export const thumbUrl = (id: string) => `https://img.youtube.com/vi/${id}/mqdefault.jpg`;
 
+/** The card's thumbnail: your own image if set, otherwise the first video's YouTube thumbnail. */
+export const siteThumb = (site: Site): string | null =>
+  site.data.thumbnail ?? (site.data.videos[0] ? thumbUrl(site.data.videos[0].id) : null);
+
 /** The verdict shown on a card: an override if one is set, otherwise worked out from the scores. */
 export function verdictOf(site: Site): VerdictKey | '' {
   if (site.data.verdict) return site.data.verdict;
@@ -59,7 +63,7 @@ export function cardData(site: Site) {
     timeNeeded: d.timeNeeded ?? '',
     gettingThere: d.gettingThere ?? '',
     tip: d.tip ?? '',
-    thumb: d.videos[0] ? thumbUrl(d.videos[0].id) : null,
+    thumb: siteThumb(site),
     draft: d.draft,
   };
 }

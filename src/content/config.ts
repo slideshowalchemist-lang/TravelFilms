@@ -99,6 +99,8 @@ const siteCollection = defineCollection({
     /** Drafts are hidden on the live site unless SHOW_DRAFTS is on (src/lib/sites.ts) */
     draft: z.boolean().default(true),
     lastVisited: z.string().default(''),
+    /** Your own thumbnail image, saved in public/trip-pass/thumbs/. Used instead of YouTube's. */
+    thumbnail: z.string().optional(),
     timeNeeded: z.string().optional(),
     /** "What is it?" — shown to everyone, as the teaser above the paywall */
     summary: z.string().default(''),
