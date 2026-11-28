@@ -70,8 +70,14 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
         {d.summary ? <p>{d.summary}</p> : <p class="todo">Summary still to write.</p>}
       </section>
 
-      <Videos videos={d.videos} title={d.title} />
-      {d.videos.length === 0 && <p class="no-footage card">Our footage of this site is coming.</p>}
+      <Videos videos={d.videos} title={d.title} thumbnail={d.thumbnail} />
+      {d.videos.length === 0 && d.thumbnail && (
+        <figure class="still">
+          <img src={d.thumbnail} alt={d.title} />
+          <figcaption>Our film of this site is coming.</figcaption>
+        </figure>
+      )}
+      {d.videos.length === 0 && !d.thumbnail && <p class="no-footage card">Our footage of this site is coming.</p>}
 
       {
         Content ? (
@@ -289,6 +295,23 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
   .todo {
     color: #a8442f;
     font-style: italic;
+  }
+  .still {
+    margin: 20px 0;
+  }
+  .still img {
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    display: block;
+  }
+  .still figcaption {
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
   }
   .no-footage {
     text-align: center;

@@ -1,16 +1,16 @@
 ---
 import type { Site } from '~/lib/sites';
-import { thumbUrl, verdictOf } from '~/lib/sites';
+import { siteThumb, verdictOf } from '~/lib/sites';
 import Verdict from '~/components/trip-pass/Verdict.astro';
 
 interface Props { site: Site }
 const { site } = Astro.props;
 const d = site.data;
-const thumb = d.videos[0];
+const thumb = siteThumb(site);
 ---
 <a class="site-row card" href={`/trip-pass/sites/${site.id}`}>
   <div class="thumb">
-    {thumb ? <img src={thumbUrl(thumb.id)} alt="" loading="lazy" /> : <span class="no-footage">No footage yet</span>}
+    {thumb ? <img src={thumb} alt="" loading="lazy" /> : <span class="no-footage">No footage yet</span>}
   </div>
   <div class="text">
     <h3>{d.title}</h3>
