@@ -8,7 +8,7 @@ draft: true            # set to false when the card is ready to publish
 lastVisited: ""        # e.g. "2026-10"
 thumbnail: "/trip-pass/thumbs/new-kalabsha.jpg"
 timeNeeded: "1.5–2 hrs"   # rough placeholder (the six sites added together), confirm
-summary: "Six relocated Nubian monuments gathered on one island beside the High Dam: Kalabsha Temple, Beit el-Wali, the Temple of Ptah from Garf Hussein, the Victory Stela of Psamtek II, the Kiosk of Qertassi and Dedun — all saved from the rising waters of Lake Nasser by the UNESCO Nubian rescue campaign."
+summary: "Six relocated Nubian monuments gathered on one island beside the High Dam: Kalabsha Temple, Beit el-Wali, the Temple of Ptah from Garf Hussein, the Victory Stela of Psamtek II, the Kiosk of Qertassi and Dedwen — all saved from the rising waters of Lake Nasser by the UNESCO Nubian rescue campaign."
 videos:
   - { id: "XGbLjS7ke14", year: 2026 }
 ---
@@ -19,17 +19,17 @@ videos:
 
 ## The six sites
 
-**Kalabsha Temple.** The largest free-standing temple in Nubia, dedicated to the Nubian sun god Mandulis.
+**Kalabsha Temple.** The largest free-standing temple in Egyptian Nubia, built under the Roman emperor Augustus for Mandulis, a Nubian sun god. It was never fully finished. Inside, Augustus is shown making offerings to Mandulis, Isis and Horus, cast as a pharaoh. In the 1960s a West German team cut it into about 13,000 sandstone blocks and carried them roughly 50 km north by barge, a four-hour trip each way. The temple was rebuilt here and finished in 1970. While it was being taken apart, the team found blocks from an older Ptolemaic building reused as fill inside the walls. Those blocks were later rebuilt on Elephantine Island in Aswan.
 
-**Beit el-Wali.** A small rock-cut temple of Ramesses II, known for its vivid battle reliefs of campaigns in Nubia and Syria.
+**Beit el-Wali.** A small rock-cut temple built for Ramesses II by his Viceroy of Kush, and dedicated to the king alongside gods including Amun and Anuket. Its walls still show some of their original paint, in reliefs of Ramesses fighting Nubians, Libyans and Syrians and receiving processions of tribute bearers. A Polish team moved it here.
 
-**Temple of Ptah (Garf Hussein).** Only the forecourt of this rock-cut temple could be saved and moved here; the rest lies under the lake.
+**Temple of Ptah (Garf Hussein).** Known in ancient times as Per Ptah, the "House of Ptah". Setau, Viceroy of Nubia, built it for Ramesses II, dedicating it to Ptah and Hathor. It stood about 90 km south of Aswan, partly free-standing and partly cut into the cliff. Only the free-standing forecourt was saved and rebuilt here. The rock-cut halls were left behind and now lie under Lake Nasser. Statues of Ramesses that once served as pillars in its forecourt are now in the Nubian Museum in Aswan.
 
-**Victory Stela of Psamtek II.** <!-- TODO: one or two lines. -->
+**Victory Stela of Psamtek II.** A carved stone slab recording Psamtek II's 592 BC campaign deep into Kush. In that campaign an army of Egyptian troops and Greek mercenaries broke the power of the Kushite kings, who had once ruled Egypt themselves.
 
-**Kiosk of Qertassi.** A small, elegant unfinished kiosk with just a few columns, and one of the most photogenic structures on the island.
+**Kiosk of Qertassi.** A tiny early Roman kiosk, only about 7.5 m (25 ft) square. It has four slender columns inside and two Hathor-headed columns at the entrance. Only six of its original fourteen columns survive. It was never finished, and you can still see the knobs of stone that were left on the blocks for lifting them into place. It is one of the most photogenic structures on the island.
 
-**Dedun.** <!-- TODO: confirm the name and add one or two lines. -->
+**Chapel of Dedwen.** A small chapel dedicated to Dedwen, a Nubian god, that originally stood inside the outer wall of Kalabsha Temple and was moved here with it. Its reliefs show a pharaoh, never identified, making offerings to Dedwen.
 
 ## Is it worth it?
 
