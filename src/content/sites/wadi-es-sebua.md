@@ -6,6 +6,7 @@ scores: {}              # one set of scores for the whole stop, e.g. { scale: 4,
 free: false
 draft: true            # set to false when the card is ready to publish
 lastVisited: ""        # e.g. "2026-10"
+thumbnail: "/trip-pass/thumbs/wadi-es-sebua.jpg"
 timeNeeded: "1.5–2 hrs"
 summary: "Three relocated temples on one isolated desert shore of Lake Nasser: Ramesses II's Temple of Wadi es-Sebua, the 'Valley of the Lions' with its avenue of sphinxes, the Temple of Dakka and the Temple of Maharraqa — all saved from the rising waters by the UNESCO Nubian rescue campaign."
 videos: []             # one film for the whole stop, e.g. [{ id: "YOUTUBE_ID", year: 2026 }]
