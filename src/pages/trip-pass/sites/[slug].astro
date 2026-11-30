@@ -6,6 +6,7 @@ import { getEntry, render } from 'astro:content';
 import Layout from '~/layouts/TripPassLayout.astro';
 import Verdict from '~/components/trip-pass/Verdict.astro';
 import Videos from '~/components/trip-pass/Videos.astro';
+import MonumentRows from '~/components/trip-pass/MonumentRows.astro';
 import { regionBySlug } from '~/data/regions';
 import { getSites, isVisible, verdictOf } from '~/lib/sites';
 import { CRITERIA, isScored, rewardScore, verdictReason } from '~/lib/rubric';
@@ -97,6 +98,8 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
           </div>
         )
       }
+
+      {unlocked && <MonumentRows monuments={d.monuments} />}
 
       {
         unlocked && (d.timeNeeded || d.gettingThere || d.tip) && (
