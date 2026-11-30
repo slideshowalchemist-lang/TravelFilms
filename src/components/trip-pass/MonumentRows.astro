@@ -1,0 +1,277 @@
+---
+// One row per main monument at a multi-site stop: image, criteria 1–6 as bars, and three short lines.
+// The score key sits once above the rows.
+import { CRITERIA, REWARD_KEYS } from '~/lib/rubric';
+
+interface Monument {
+  name: string;
+  image?: string;
+  scores: Partial<Record<(typeof REWARD_KEYS)[number], number>>;
+  dontMiss?: string;
+  lookFor?: string;
+  goodToKnow?: string;
+}
+interface Props {
+  monuments: Monument[];
+}
+const { monuments } = Astro.props;
+
+const REWARD = CRITERIA.filter((c) => REWARD_KEYS.includes(c.key));
+const reward = (s: Monument['scores']) => {
+  const vals = REWARD_KEYS.map((k) => s[k]).filter((v): v is number => typeof v === 'number');
+  return vals.length === REWARD_KEYS.length
+    ? Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10
+    : null;
+};
+const LINES = [
+  { key: 'dontMiss', label: "Don't miss" },
+  { key: 'lookFor', label: 'Look for' },
+  { key: 'goodToKnow', label: 'Good to know' },
+] as const;
+---
+
+{
+  monuments.length > 0 && (
+    <section class="monuments" aria-labelledby="monuments-title">
+      <h2 id="monuments-title">The main monuments</h2>
+
+      <div class="key">
+        <p class="key-title">How we score</p>
+        <ul class="key-scale">
+          <li><b>1</b> barely registers</li>
+          <li><b>3</b> solid and rewarding</li>
+          <li><b>5</b> as good as Egypt's best</li>
+        </ul>
+        <details>
+          <summary>What “5” means for each criterion</summary>
+          <ul class="bench-list">
+            {REWARD.map((c) => (
+              <li>
+                <b>{c.short}:</b> {c.benchmark}
+              </li>
+            ))}
+          </ul>
+        </details>
+        <p class="key-note">Reward score is the average of the six.</p>
+      </div>
+
+      {monuments.map((m) => {
+        const r = reward(m.scores);
+        return (
+          <article class="monument card">
+            <header class="m-head">
+              <h3>{m.name}</h3>
+              {r !== null && (
+                <span class="m-reward">
+                  Reward score <b>{r}</b> / 5
+                </span>
+              )}
+            </header>
+            <div class="m-grid">
+              {m.image ? (
+                <img src={m.image} alt={m.name} loading="lazy" decoding="async" />
+              ) : (
+                <div class="m-noimg">Image coming</div>
+              )}
+              <div class="bars">
+                {REWARD.map((c) => {
+                  const v = m.scores[c.key];
+                  return (
+                    <div class="bar" title={`5 = ${c.benchmark}`}>
+                      <span class="bar-label">{c.short}</span>
+                      <span
+                        class="track"
+                        role="img"
+                        aria-label={typeof v === 'number' ? `${c.label}: ${v} of 5` : `${c.label}: not scored yet`}
+                      >
+                        <span class="fill" style={`width:${typeof v === 'number' ? (v / 5) * 100 : 0}%`} />
+                      </span>
+                      <span class="bar-num">{typeof v === 'number' ? v : '–'}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            {LINES.some((l) => m[l.key]) && (
+              <dl class="lines">
+                {LINES.filter((l) => m[l.key]).map((l) => (
+                  <div>
+                    <dt>{l.label}</dt>
+                    <dd>{m[l.key]}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </article>
+        );
+      })}
+    </section>
+  )
+}
+
+<style>
+  .monuments {
+    margin-top: 28px;
+  }
+  .monuments h2 {
+    font-size: 1.2rem !important;
+    margin: 0 0 10px !important;
+  }
+  .key {
+    background: var(--papyrus);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+  }
+  .key-title {
+    font-weight: 700;
+    color: var(--lapis);
+    margin: 0 0 4px !important;
+  }
+  .key-scale {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .key-scale b {
+    color: var(--lapis);
+    margin-right: 4px;
+  }
+  .key details {
+    margin-top: 6px;
+  }
+  .key summary {
+    cursor: pointer;
+    color: var(--lapis);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .bench-list {
+    list-style: none;
+    padding: 0;
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .key-note {
+    margin: 6px 0 0 !important;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+  .monument {
+    margin-bottom: 18px;
+  }
+  .m-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 14px;
+    margin-bottom: 12px;
+  }
+  .m-head h3 {
+    font-size: 1.1rem !important;
+    margin: 0 !important;
+    color: var(--lapis);
+  }
+  .m-reward {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .m-reward b {
+    font-size: 1.35rem;
+    color: var(--lapis);
+  }
+  .m-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+  }
+  @media (max-width: 640px) {
+    .m-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .m-grid img,
+  .m-noimg {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    display: block;
+  }
+  .m-noimg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--papyrus);
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) 30px;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+  }
+  .bar-label {
+    color: var(--ink);
+  }
+  .track {
+    height: 10px;
+    background: var(--papyrus);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .fill {
+    display: block;
+    height: 100%;
+    background: var(--gold);
+    border-radius: 3px;
+  }
+  .bar-num {
+    font-weight: 700;
+    color: var(--lapis);
+    text-align: right;
+  }
+  .lines {
+    margin: 14px 0 0;
+  }
+  .lines div {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr);
+    gap: 12px;
+    padding: 9px 0;
+    border-top: 1px solid var(--papyrus);
+  }
+  @media (max-width: 480px) {
+    .lines div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+  }
+  .lines dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sandstone);
+    padding-top: 3px;
+  }
+  .lines dd {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+</style>

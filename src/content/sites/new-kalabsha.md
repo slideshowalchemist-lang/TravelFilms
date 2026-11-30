@@ -11,6 +11,13 @@ timeNeeded: "1.5–2 hrs"   # rough placeholder (the six sites added together), 
 summary: "Six relocated Nubian monuments gathered on one island beside the High Dam: Kalabsha Temple, Beit el-Wali, the Temple of Ptah from Garf Hussein, the Victory Stela of Psamtek II, the Kiosk of Qertassi and Dedwen — all saved from the rising waters of Lake Nasser by the UNESCO Nubian rescue campaign."
 videos:
   - { id: "XGbLjS7ke14", year: 2026 }
+monuments:
+  - name: "Temple of Kalabsha"
+    image: "/trip-pass/monuments/kalabsha-temple.jpg"
+    scores: { scale: 3, preservation: 3.5, colour: 1, sculpture: 1.5, uniqueness: 2.5, story: 3.5 }
+    dontMiss: "Standing columns in the hypostyle hall, then the golden-lit sanctuary at the very back."
+    lookFor: "Mandulis, the Nubian sun god in a tall feathered crown, with Augustus dressed as pharaoh making offerings."
+    goodToKnow: "No colour left, and it feels like a smaller Edfu. Moved block by block to save it from the lake."
 ---
 
 ## What it's like to be there

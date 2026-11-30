@@ -91,6 +91,33 @@ const siteCollection = defineCollection({
       })
       .partial()
       .default({}),
+    /**
+     * Multi-site stops: one row per main monument, each with its own image, criteria 1–6 and three
+     * short lines. Getting there and the verdict stay on the stop itself.
+     */
+    monuments: z
+      .array(
+        z.object({
+          name: z.string(),
+          /** Saved in public/trip-pass/monuments/ */
+          image: z.string().optional(),
+          scores: z
+            .object({
+              scale: score,
+              preservation: score,
+              colour: score,
+              sculpture: score,
+              uniqueness: score,
+              story: score,
+            })
+            .partial()
+            .default({}),
+          dontMiss: z.string().optional(),
+          lookFor: z.string().optional(),
+          goodToKnow: z.string().optional(),
+        })
+      )
+      .default([]),
     /** The fact line: time on site · getting there · one tip */
     gettingThere: z.string().optional(),
     tip: z.string().optional(),
