@@ -6,27 +6,30 @@ scores: {}              # one set of scores for the whole stop, e.g. { scale: 4,
 free: false
 draft: true            # set to false when the card is ready to publish
 lastVisited: ""        # e.g. "2026-10"
+gettingThere: "Only as a stop on a Lake Nasser cruise; there's no practical road access for independent visitors"
 timeNeeded: "1–1.5 hrs"   # rough placeholder (the three monuments together), confirm
 summary: "Two temples and a tomb on one quiet Lake Nasser shore: the Temple of Amada, the oldest Egyptian temple in Nubia, Ramesses II's rock-cut Temple of Derr, and the painted Tomb of Pennut — all saved from the rising waters by the UNESCO Nubian rescue campaign."
 videos: []             # one film for the whole stop, e.g. [{ id: "YOUTUBE_ID", year: 2026 }]
+# DRAFT lines below, condensed from our earlier write-up: check and edit in your own words.
+# Images: save frame grabs to public/trip-pass/monuments/ and add an image: line to each monument.
+# Reasons: once scored, add a reasons: block (see new-kalabsha.md) to fill the "Why these scores?" panel.
+monuments:
+  - name: "Temple of Amada"
+    # image: "/trip-pass/monuments/amada-temple.jpg"
+    scores: {}
+    dontMiss: "The painted reliefs inside, some of the finest and most colourful of the 18th Dynasty."
+    lookFor: "The stela on the sanctuary's back wall recording Amenhotep II's campaign in Asia."
+    goodToKnow: "Plain and weathered outside. Too fragile to cut into blocks, so it was moved whole on rails, 2.5 km away and over 60 m higher."
+  - name: "Temple of Derr"
+    # image: "/trip-pass/monuments/derr-temple.jpg"
+    scores: {}
+    dontMiss: "Scenes from Ramesses II's Nubian campaign, some still showing their colour."
+    lookFor: "A plan modelled on the Great Temple of Abu Simbel, minus the giant seated statues out front."
+    goodToKnow: "Cut into the rock, and the only temple Ramesses built on the east bank of the Nile in Nubia."
+  - name: "Tomb of Pennut"
+    # image: "/trip-pass/monuments/pennut-tomb.jpg"
+    scores: {}
+    dontMiss: "The wall paintings of Pennut's life."
+    lookFor: "Pennut himself, deputy of Lower Nubia under Ramesses VI, in the painted scenes."
+    goodToKnow: "Tiny, and only a few metres from the landing. Moved here from Aniba, about 40 km south."
 ---
-
-## What it's like to be there
-
-<!-- YOUR VOICE: Rick & Trena's own words. -->
-
-## The three monuments
-
-**Temple of Amada.** The oldest Egyptian temple in Nubia, started by Thutmose III and continued by his son Amenhotep II. Thutmose IV later roofed its forecourt to make a pillared hall. The outside looks plain and weathered, but inside are some of the finest, most colourful painted reliefs of the 18th Dynasty. A stela on the sanctuary's back wall records Amenhotep II's brutal campaign in Asia. The reliefs were too fragile for the temple to be cut into blocks, so between 1964 and 1975 French engineers set the whole building on rails and moved it in one piece to a site about 2.5 km away and more than 60 m higher.
-
-**Temple of Derr.** A rock-cut temple of Ramesses II, and the only one he built on the east bank of the Nile in Nubia. Its plan follows the Great Temple of Abu Simbel, but without the giant seated statues on the front. Inside, the reliefs still show some of their colour, including scenes from Ramesses' Nubian campaign. It was moved here from its original site a few miles south.
-
-**Tomb of Pennut.** The decorated rock-cut tomb of Pennut, deputy of Lower Nubia under Ramesses VI, moved here from Aniba about 40 km to the south. It is the smallest of the three and only a few metres from the landing, but its wall paintings of Pennut's life are the highlight.
-
-## Is it worth it?
-
-<!-- YOUR VOICE: Rick & Trena's own words. -->
-
-## Getting there & what to know
-
-Only realistically reached as a stop on a Lake Nasser cruise; there is no practical road access for independent visitors.
