@@ -115,6 +115,18 @@ const siteCollection = defineCollection({
           dontMiss: z.string().optional(),
           lookFor: z.string().optional(),
           goodToKnow: z.string().optional(),
+          /** "Why these scores?": one plain, checkable reason per criterion, shown on request */
+          reasons: z
+            .object({
+              scale: z.string(),
+              preservation: z.string(),
+              colour: z.string(),
+              sculpture: z.string(),
+              uniqueness: z.string(),
+              story: z.string(),
+            })
+            .partial()
+            .default({}),
         })
       )
       .default([]),

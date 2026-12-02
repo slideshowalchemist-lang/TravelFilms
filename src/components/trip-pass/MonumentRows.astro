@@ -10,6 +10,7 @@ interface Monument {
   dontMiss?: string;
   lookFor?: string;
   goodToKnow?: string;
+  reasons?: Partial<Record<(typeof REWARD_KEYS)[number], string>>;
 }
 interface Props {
   monuments: Monument[];
@@ -23,6 +24,13 @@ const reward = (s: Monument['scores']) => {
     ? Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10
     : null;
 };
+const STEPS = [
+  { n: 1, text: 'Barely registers' },
+  { n: 2, text: '' },
+  { n: 3, text: 'Solid and rewarding' },
+  { n: 4, text: '' },
+  { n: 5, text: "As good as Egypt's best" },
+];
 const LINES = [
   { key: 'dontMiss', label: "Don't miss" },
   { key: 'lookFor', label: 'Look for' },
@@ -35,28 +43,39 @@ const LINES = [
     <section class="monuments" aria-labelledby="monuments-title">
       <h2 id="monuments-title">The main monuments</h2>
 
-      <div class="key">
-        <p class="key-title">How we score</p>
-        <ul class="key-scale">
-          <li><b>1</b> barely registers</li>
-          <li><b>3</b> solid and rewarding</li>
-          <li><b>5</b> as good as Egypt's best</li>
-        </ul>
-        <details>
-          <summary>What “5” means for each criterion</summary>
-          <ul class="bench-list">
+      <div class="key" aria-labelledby="key-title">
+        <p class="key-title" id="key-title">
+          How we score
+        </p>
+        <ol class="scale" aria-label="Scores run from 1 to 5">
+          {STEPS.map((st) => (
+            <li class={`step s${st.n}`}>
+              <span class="step-n">{st.n}</span>
+              <span class="step-bar" aria-hidden="true" />
+              {st.text && <span class="step-text">{st.text}</span>}
+            </li>
+          ))}
+        </ol>
+        <p class="key-note">
+          Each bar compares the monument with Egypt's benchmark sites. The <b>reward score</b> is the average of the
+          six.
+        </p>
+        <details class="bench">
+          <summary>What earns a 5 in each criterion</summary>
+          <dl class="bench-list">
             {REWARD.map((c) => (
-              <li>
-                <b>{c.short}:</b> {c.benchmark}
-              </li>
+              <div>
+                <dt>{c.short}</dt>
+                <dd>{c.benchmark}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </details>
-        <p class="key-note">Reward score is the average of the six.</p>
       </div>
 
-      {monuments.map((m) => {
+      {monuments.map((m, i) => {
         const r = reward(m.scores);
+        const whyId = `why-${i}`;
         return (
           <article class="monument card">
             <header class="m-head">
@@ -90,7 +109,34 @@ const LINES = [
                     </div>
                   );
                 })}
+                <button type="button" class="why-btn" aria-expanded="false" aria-controls={whyId}>
+                  Why these scores?{' '}
+                  <span class="why-arrow" aria-hidden="true">
+                    ↓
+                  </span>
+                </button>
               </div>
+            </div>
+            <div class="why" id={whyId} hidden>
+              <p class="why-title">Why {m.name} scored this way</p>
+              <dl class="why-list">
+                {REWARD.map((c) => {
+                  const v = m.scores[c.key];
+                  const why = m.reasons?.[c.key];
+                  return (
+                    <div>
+                      <dt>
+                        <span>{c.label}</span>
+                        <b>{typeof v === 'number' ? v : '–'}</b>
+                      </dt>
+                      <dd>
+                        {why ? <p>{why}</p> : <p class="why-todo">Our reasoning for this score is coming.</p>}
+                        <p class="why-bench">A 5 looks like: {c.benchmark}</p>
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
             </div>
             {LINES.some((l) => m[l.key]) && (
               <dl class="lines">
@@ -109,6 +155,19 @@ const LINES = [
   )
 }
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.why-btn').forEach((btn) => {
+    const panel = document.getElementById(btn.getAttribute('aria-controls')!);
+    if (!panel) return;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      panel.hidden = open;
+      btn.firstChild!.textContent = open ? 'Why these scores? ' : 'Hide the reasons ';
+    });
+  });
+</script>
+
 <style>
   .monuments {
     margin-top: 28px;
@@ -118,49 +177,180 @@ const LINES = [
     margin: 0 0 10px !important;
   }
   .key {
-    background: var(--papyrus);
+    background: #fff;
+    border: 1px solid var(--papyrus);
+    border-top: 3px solid var(--gold);
     border-radius: 8px;
-    padding: 12px 16px;
-    margin-bottom: 18px;
+    padding: 16px 20px 14px;
+    margin-bottom: 20px;
     font-size: 0.9rem;
   }
   .key-title {
+    font-size: 0.72rem;
     font-weight: 700;
-    color: var(--lapis);
-    margin: 0 0 4px !important;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sandstone);
+    margin: 0 0 10px !important;
   }
-  .key-scale {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 22px;
+  .scale {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
     list-style: none;
     padding: 0;
     margin: 0;
   }
-  .key-scale b {
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .step-n {
+    font-weight: 700;
     color: var(--lapis);
-    margin-right: 4px;
+    font-size: 1rem;
+    line-height: 1;
   }
-  .key details {
-    margin-top: 6px;
+  .step-bar {
+    height: 10px;
+    border-radius: 3px;
+    background: var(--gold);
   }
-  .key summary {
+  .s1 .step-bar {
+    opacity: 0.25;
+  }
+  .s2 .step-bar {
+    opacity: 0.42;
+  }
+  .s3 .step-bar {
+    opacity: 0.6;
+  }
+  .s4 .step-bar {
+    opacity: 0.8;
+  }
+  .step-text {
+    font-size: 0.8rem;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .key-note {
+    margin: 12px 0 0 !important;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .key-note b {
+    color: var(--lapis);
+  }
+  .bench {
+    margin-top: 8px;
+  }
+  .bench summary,
+  .why-btn {
     cursor: pointer;
     color: var(--lapis);
     font-weight: 700;
     font-size: 0.85rem;
   }
   .bench-list {
-    list-style: none;
-    padding: 0;
-    margin: 6px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 6px 20px;
+    margin: 10px 0 2px;
+  }
+  .bench-list div,
+  .why-list div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .bench-list dt {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 0.85rem;
+  }
+  .bench-list dd {
+    margin: 0;
     font-size: 0.85rem;
     color: var(--ink-soft);
   }
-  .key-note {
-    margin: 6px 0 0 !important;
+  .why-btn {
+    align-self: flex-start;
+    margin-top: 4px;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--gold);
+  }
+  .why-arrow {
+    display: inline-block;
+    transition: transform 0.15s;
+  }
+  .why-btn[aria-expanded='true'] .why-arrow {
+    transform: rotate(180deg);
+  }
+  .why-btn:hover {
+    text-decoration-thickness: 2px;
+  }
+  .why {
+    margin-top: 14px;
+    background: var(--papyrus);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .why-title {
+    font-weight: 700;
+    color: var(--lapis);
+    margin: 0 0 10px !important;
+  }
+  .why-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+  }
+  .why-list div {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .why-list dt {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .why-list dt b {
+    color: var(--lapis);
+  }
+  .why-list dd {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  .why-list dd p {
+    margin: 0 !important;
+  }
+  .why-list .why-bench {
+    margin-top: 2px !important;
     font-size: 0.8rem;
     color: var(--ink-soft);
+  }
+  .why-todo {
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  @media (max-width: 560px) {
+    .step-text {
+      font-size: 0.72rem;
+    }
+    .why-list div,
+    .bench-list div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
   }
   .monument {
     margin-bottom: 18px;
