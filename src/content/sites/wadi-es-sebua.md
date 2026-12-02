@@ -6,28 +6,31 @@ scores: {}              # one set of scores for the whole stop, e.g. { scale: 4,
 free: false
 draft: true            # set to false when the card is ready to publish
 lastVisited: ""        # e.g. "2026-10"
+gettingThere: "Only as a stop on a Lake Nasser cruise; there's no practical road access for independent visitors"
 thumbnail: "/trip-pass/thumbs/wadi-es-sebua.jpg"
 timeNeeded: "1.5–2 hrs"
 summary: "Three relocated temples on one isolated desert shore of Lake Nasser: Ramesses II's Temple of Wadi es-Sebua, the 'Valley of the Lions' with its avenue of sphinxes, the Temple of Dakka and the Temple of Maharraqa — all saved from the rising waters by the UNESCO Nubian rescue campaign."
 videos: []             # one film for the whole stop, e.g. [{ id: "YOUTUBE_ID", year: 2026 }]
+# DRAFT lines below, condensed from our earlier write-up: check and edit in your own words.
+# Images: save frame grabs to public/trip-pass/monuments/ and add an image: line to each monument.
+# Reasons: once scored, add a reasons: block (see new-kalabsha.md) to fill the "Why these scores?" panel.
+monuments:
+  - name: "Temple of Wadi es-Sebua"
+    # image: "/trip-pass/monuments/wadi-es-sebua-temple.jpg"
+    scores: {}
+    dontMiss: "The avenue of sphinxes on the approach, then the rock-cut sanctuary at the back."
+    lookFor: "Ramesses II seeming to offer flowers to Saint Peter, painted in the central niche when the temple became a church."
+    goodToKnow: "Half free-standing, half cut into the rock. Moved in 1964, only about 4 km from where it first stood."
+  - name: "Temple of Dakka"
+    # image: "/trip-pass/monuments/dakka-temple.jpg"
+    scores: {}
+    dontMiss: "The 12-metre pylon, in near-perfect condition."
+    lookFor: "Thoth, god of wisdom, honoured here as 'Lord of Pnubs'."
+    goodToKnow: "Faces north, parallel to the Nile rather than towards it. Begun by a Kushite king working alongside Ptolemy IV."
+  - name: "Temple of Maharraqa"
+    # image: "/trip-pass/monuments/maharraqa-temple.jpg"
+    scores: {}
+    dontMiss: "The stone spiral staircase in one corner, still climbing to the roof."
+    lookFor: "The small columned hall of a Roman temple to Isis and Serapis that was never finished."
+    goodToKnow: "The smallest of the three. It first stood on the southern frontier of Roman Egypt."
 ---
-
-## What it's like to be there
-
-<!-- YOUR VOICE: Rick & Trena's own words. -->
-
-## The three temples
-
-**Temple of Wadi es-Sebua.** Built for Ramesses II under Setau, his Viceroy of Kush, and dedicated to Amun-Ra, Ra-Horakhty and the deified king. Its front half is free-standing and its sanctuary is cut into the rock. The name means "Valley of the Lions", after the sphinxes that line the approach. In the 6th century AD the temple was turned into a church. Christians hacked the gods out of the central niche and painted Saint Peter in their place, so with the plaster now partly gone, Ramesses appears to be offering flowers to Saint Peter. The temple was moved in 1964 with US support, only about 4 km west of where it first stood.
-
-**Temple of Dakka.** Dedicated to Thoth, god of wisdom, worshipped here as "Lord of Pnubs". It was begun in the 3rd century BC by the Kushite king Arkamani of Meroë, working alongside Ptolemy IV, and added to under Roman rule. Unusually, it faces north, parallel to the Nile, rather than towards the river. Its 12-metre pylon is in near-perfect condition. When it was taken apart, builders found reused blocks from Thutmose III, Seti I and Merneptah inside it. It stands about 1 km north of the Ramesses temple.
-
-**Temple of Maharraqa.** The smallest of the three, a Roman temple to Isis and Serapis that was never finished. It first stood at the southern frontier of Roman Egypt, set after Rome fought off a Kushite raid in 23 BC. All that remains is a small columned hall, but in one corner a stone spiral staircase still climbs to the roof, a rare feature in an Egyptian temple.
-
-## Is it worth it?
-
-<!-- YOUR VOICE: Rick & Trena's own words. -->
-
-## Getting there & what to know
-
-Only realistically reached as a stop on a Lake Nasser cruise; there is no practical road access for independent visitors.
