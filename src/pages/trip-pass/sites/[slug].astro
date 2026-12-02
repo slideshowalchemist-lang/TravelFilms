@@ -18,6 +18,7 @@ const d = site.data;
 const region = regionBySlug(d.region)!;
 const unlocked = d.free || Astro.locals.hasAccess;
 const { Content } = unlocked ? await render(site) : { Content: null };
+const hasBody = !!site.body?.trim();
 const verdict = verdictOf(site);
 const scored = isScored(d.scores);
 const full = d.scores as Required<typeof d.scores>;
@@ -72,19 +73,23 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
       </section>
 
       <Videos videos={d.videos} title={d.title} thumbnail={d.thumbnail} />
-      {d.videos.length === 0 && d.thumbnail && (
-        <figure class="still">
-          <img src={d.thumbnail} alt={d.title} />
-          <figcaption>Our film of this site is coming.</figcaption>
-        </figure>
-      )}
+      {
+        d.videos.length === 0 && d.thumbnail && (
+          <figure class="still">
+            <img src={d.thumbnail} alt={d.title} />
+            <figcaption>Our film of this site is coming.</figcaption>
+          </figure>
+        )
+      }
       {d.videos.length === 0 && !d.thumbnail && <p class="no-footage card">Our footage of this site is coming.</p>}
 
       {
         Content ? (
-          <article class="body card">
-            <Content />
-          </article>
+          hasBody && (
+            <article class="body card">
+              <Content />
+            </article>
+          )
         ) : (
           <div class="paywall card">
             <h2>Our honest verdict is part of the trip pass</h2>
