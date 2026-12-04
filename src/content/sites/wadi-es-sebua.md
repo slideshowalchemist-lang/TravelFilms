@@ -10,7 +10,8 @@ gettingThere: "Only as a stop on a Lake Nasser cruise; there's no practical road
 thumbnail: "/trip-pass/thumbs/wadi-es-sebua.jpg"
 timeNeeded: "1.5–2 hrs"
 summary: "Three relocated temples on one isolated desert shore of Lake Nasser: Ramesses II's Temple of Wadi es-Sebua, the 'Valley of the Lions' with its avenue of sphinxes, the Temple of Dakka and the Temple of Maharraqa — all saved from the rising waters by the UNESCO Nubian rescue campaign."
-videos: []             # one film for the whole stop, e.g. [{ id: "YOUTUBE_ID", year: 2026 }]
+videos:
+  - { id: "ovIOTDsvdhs", year: 2026 }
 # DRAFT lines below, condensed from our earlier write-up: check and edit in your own words.
 # Reasons: once scored, add a reasons: block (see new-kalabsha.md) to fill the "Why these scores?" panel.
 monuments:
