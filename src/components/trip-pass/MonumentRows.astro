@@ -41,12 +41,104 @@ const LINES = [
 {
   monuments.length > 0 && (
     <section class="monuments" aria-labelledby="monuments-title">
-      <h2 id="monuments-title">The main monuments</h2>
+      <div class="m-block-head">
+        <h2 id="monuments-title">Monuments at this site</h2>
+        <p>Choose a monument to see its scores and what to look for.</p>
+      </div>
 
-      <div class="key" aria-labelledby="key-title">
-        <p class="key-title" id="key-title">
-          How we score
-        </p>
+      <ul class="m-list">
+        {monuments.map((m, i) => {
+          const r = reward(m.scores);
+          const whyId = `why-${i}`;
+          const panelId = `panel-${i}`;
+          return (
+            <li class="m-item">
+              <button type="button" class="m-toggle" aria-expanded="false" aria-controls={panelId}>
+                <span class="m-name">{m.name}</span>
+                {r !== null && (
+                  <span class="m-score">
+                    <span class="m-score-label">Reward</span>
+                    <b>{r}</b>
+                  </span>
+                )}
+                <span class="m-chev" aria-hidden="true">
+                  ▾
+                </span>
+              </button>
+              <div class="m-panel" id={panelId} hidden>
+                <div class="m-grid">
+                  {m.image ? (
+                    <img src={m.image} alt={m.name} loading="lazy" decoding="async" />
+                  ) : (
+                    <div class="m-noimg">Image coming</div>
+                  )}
+                  <div class="bars">
+                    {REWARD.map((c) => {
+                      const v = m.scores[c.key];
+                      return (
+                        <div class="bar" title={`5 = ${c.benchmark}`}>
+                          <span class="bar-label">{c.short}</span>
+                          <span
+                            class="track"
+                            role="img"
+                            aria-label={typeof v === 'number' ? `${c.label}: ${v} of 5` : `${c.label}: not scored yet`}
+                          >
+                            <span class="fill" style={`width:${typeof v === 'number' ? (v / 5) * 100 : 0}%`} />
+                          </span>
+                          <span class="bar-num">{typeof v === 'number' ? v : '–'}</span>
+                        </div>
+                      );
+                    })}
+                    <button type="button" class="why-btn" aria-expanded="false" aria-controls={whyId}>
+                      Why these scores?{' '}
+                      <span class="why-arrow" aria-hidden="true">
+                        ↓
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <div class="why" id={whyId} hidden>
+                  <p class="why-title">Why {m.name} scored this way</p>
+                  <dl class="why-list">
+                    {REWARD.map((c) => {
+                      const v = m.scores[c.key];
+                      const why = m.reasons?.[c.key];
+                      return (
+                        <div>
+                          <dt>
+                            <span>{c.label}</span>
+                            <b>{typeof v === 'number' ? v : '–'}</b>
+                          </dt>
+                          <dd>
+                            {why ? <p>{why}</p> : <p class="why-todo">Our reasoning for this score is coming.</p>}
+                            <p class="why-bench">A 5 looks like: {c.benchmark}</p>
+                          </dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                </div>
+                {LINES.some((l) => m[l.key]) && (
+                  <dl class="lines">
+                    {LINES.filter((l) => m[l.key]).map((l) => (
+                      <div>
+                        <dt>{l.label}</dt>
+                        <dd>{m[l.key]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                <button type="button" class="m-close" data-close-monument>
+                  Close <span aria-hidden="true">×</span>
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <details class="key">
+        <summary>How we score, and what earns a 5</summary>
         <ol class="scale" aria-label="Scores run from 1 to 5">
           {STEPS.map((st) => (
             <li class={`step s${st.n}`}>
@@ -60,102 +152,46 @@ const LINES = [
           Each bar compares the monument with Egypt's benchmark sites. The <b>reward score</b> is the average of the
           six.
         </p>
-        <details class="bench">
-          <summary>What earns a 5 in each criterion</summary>
-          <dl class="bench-list">
-            {REWARD.map((c) => (
-              <div>
-                <dt>{c.short}</dt>
-                <dd>{c.benchmark}</dd>
-              </div>
-            ))}
-          </dl>
-        </details>
-      </div>
-
-      {monuments.map((m, i) => {
-        const r = reward(m.scores);
-        const whyId = `why-${i}`;
-        return (
-          <article class="monument card">
-            <header class="m-head">
-              <h3>{m.name}</h3>
-              {r !== null && (
-                <span class="m-reward">
-                  Reward score <b>{r}</b> / 5
-                </span>
-              )}
-            </header>
-            <div class="m-grid">
-              {m.image ? (
-                <img src={m.image} alt={m.name} loading="lazy" decoding="async" />
-              ) : (
-                <div class="m-noimg">Image coming</div>
-              )}
-              <div class="bars">
-                {REWARD.map((c) => {
-                  const v = m.scores[c.key];
-                  return (
-                    <div class="bar" title={`5 = ${c.benchmark}`}>
-                      <span class="bar-label">{c.short}</span>
-                      <span
-                        class="track"
-                        role="img"
-                        aria-label={typeof v === 'number' ? `${c.label}: ${v} of 5` : `${c.label}: not scored yet`}
-                      >
-                        <span class="fill" style={`width:${typeof v === 'number' ? (v / 5) * 100 : 0}%`} />
-                      </span>
-                      <span class="bar-num">{typeof v === 'number' ? v : '–'}</span>
-                    </div>
-                  );
-                })}
-                <button type="button" class="why-btn" aria-expanded="false" aria-controls={whyId}>
-                  Why these scores?{' '}
-                  <span class="why-arrow" aria-hidden="true">
-                    ↓
-                  </span>
-                </button>
-              </div>
+        <dl class="bench-list">
+          {REWARD.map((c) => (
+            <div>
+              <dt>{c.short}</dt>
+              <dd>{c.benchmark}</dd>
             </div>
-            <div class="why" id={whyId} hidden>
-              <p class="why-title">Why {m.name} scored this way</p>
-              <dl class="why-list">
-                {REWARD.map((c) => {
-                  const v = m.scores[c.key];
-                  const why = m.reasons?.[c.key];
-                  return (
-                    <div>
-                      <dt>
-                        <span>{c.label}</span>
-                        <b>{typeof v === 'number' ? v : '–'}</b>
-                      </dt>
-                      <dd>
-                        {why ? <p>{why}</p> : <p class="why-todo">Our reasoning for this score is coming.</p>}
-                        <p class="why-bench">A 5 looks like: {c.benchmark}</p>
-                      </dd>
-                    </div>
-                  );
-                })}
-              </dl>
-            </div>
-            {LINES.some((l) => m[l.key]) && (
-              <dl class="lines">
-                {LINES.filter((l) => m[l.key]).map((l) => (
-                  <div>
-                    <dt>{l.label}</dt>
-                    <dd>{m[l.key]}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-          </article>
-        );
-      })}
+          ))}
+        </dl>
+      </details>
     </section>
   )
 }
 
 <script>
+  const toggles = Array.from(document.querySelectorAll<HTMLButtonElement>('.m-toggle'));
+  const closeAllMonuments = () =>
+    toggles.forEach((t) => {
+      t.setAttribute('aria-expanded', 'false');
+      const panel = document.getElementById(t.getAttribute('aria-controls')!);
+      if (panel) panel.hidden = true;
+    });
+  toggles.forEach((t) =>
+    t.addEventListener('click', () => {
+      const wasOpen = t.getAttribute('aria-expanded') === 'true';
+      closeAllMonuments();
+      if (wasOpen) return;
+      t.setAttribute('aria-expanded', 'true');
+      const panel = document.getElementById(t.getAttribute('aria-controls')!);
+      if (panel) panel.hidden = false;
+      t.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    })
+  );
+  document.querySelectorAll<HTMLButtonElement>('[data-close-monument]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const item = b.closest('.m-item');
+      closeAllMonuments();
+      item?.querySelector<HTMLButtonElement>('.m-toggle')?.focus();
+    })
+  );
+
   document.querySelectorAll<HTMLButtonElement>('.why-btn').forEach((btn) => {
     const panel = document.getElementById(btn.getAttribute('aria-controls')!);
     if (!panel) return;
@@ -169,29 +205,138 @@ const LINES = [
 </script>
 
 <style>
+  /* The monuments sit in one dark chocolate block (like the footer), inside the main box */
   .monuments {
-    margin-top: 28px;
+    grid-column: 1 / -1;
+    margin-top: 6px;
+    background: var(--dark-chocolate);
+    border-radius: 10px;
+    padding: 20px 22px 16px;
+    color: var(--papyrus);
   }
-  .monuments h2 {
+  .m-block-head h2 {
     font-size: 1.2rem !important;
-    margin: 0 0 10px !important;
+    margin: 0 !important;
+    color: var(--gold-bright, var(--gold)) !important;
+  }
+  .m-block-head p {
+    margin: 2px 0 14px !important;
+    font-size: 0.88rem;
+    color: var(--papyrus);
+    opacity: 0.85;
+  }
+  .m-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .m-toggle {
+    width: 100%;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 8px 6px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--papyrus);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+  .m-toggle:hover,
+  .m-toggle[aria-expanded='true'] {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: var(--gold);
+  }
+  .m-name {
+    flex: 1;
+  }
+  .m-score {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    font-size: 0.78rem;
+  }
+  .m-score-label {
+    display: flex;
+    align-items: center;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .m-score b {
+    min-width: 52px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--gold);
+    color: var(--lapis-dark);
+    font-size: 1.05rem;
+    text-align: center;
+  }
+  .m-chev {
+    width: 28px;
+    text-align: center;
+    color: var(--gold);
+    transition: transform 0.15s;
+  }
+  .m-toggle[aria-expanded='true'] .m-chev {
+    transform: rotate(180deg);
+  }
+  .m-panel {
+    margin-top: 6px;
+    padding: 18px 20px 16px;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 8px;
+    border-top: 3px solid var(--gold);
+  }
+  .m-close {
+    display: block;
+    margin: 14px 0 0 auto;
+    min-height: 42px;
+    padding: 0 22px;
+    border: 1px solid var(--lapis);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--lapis);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .m-close:hover {
+    background: var(--lapis);
+    color: #fff;
   }
   .key {
-    background: #fff;
-    border: 1px solid var(--papyrus);
-    border-top: 3px solid var(--gold);
-    border-radius: 8px;
-    padding: 16px 20px 14px;
-    margin-bottom: 20px;
+    margin-top: 14px;
     font-size: 0.9rem;
+    color: var(--papyrus);
   }
-  .key-title {
-    font-size: 0.72rem;
+  .key summary {
+    cursor: pointer;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--sandstone);
-    margin: 0 0 10px !important;
+    font-size: 0.85rem;
+    color: var(--gold);
+  }
+  .key .scale {
+    margin-top: 12px;
+  }
+  .key .step-n,
+  .key .step-text,
+  .key-note,
+  .key-note b,
+  .key .bench-list dt,
+  .key .bench-list dd {
+    color: var(--papyrus);
   }
   .scale {
     display: grid;
