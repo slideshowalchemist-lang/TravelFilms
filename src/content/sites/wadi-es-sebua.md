@@ -36,16 +36,16 @@ monuments:
     image: "/trip-pass/monuments/dakka-temple.jpg"
     # Scores for Rick and Trena together. Story not scored yet. Sculpture: the recording said "2.2", saved as 2 (scores must be in half points).
     scores: { scale: 1, preservation: 2, colour: 1, sculpture: 2, uniqueness: 1.5 }
-    dontMiss: "The inner sanctuary at the very back: wall carvings that tell a complete story, and a well-preserved carving of a lion, possibly a god, which you rarely see."
-    lookFor: "The carvings on the pylon walls where the gate stood, and an unusual script on the outside of the temple wall."
-    goodToKnow: "Much newer than Wadi es-Sebua: a Nubian king began it about 2,200 years ago. A 5 to 10 minute tuk-tuk ride from the Ramesses II temple, so wait for it if it isn't there: it's too far to walk in the heat. No electricity, so bring a good flashlight. Photo tip: golden light comes in as you leave the sanctuary for the courtyard, and there's a lovely view from the pylon out to Lake Nasser."
+    dontMiss: "The one-room shrine at the back: wall carvings that tell a complete story, and a well-preserved carving of a lion, possibly a god, which you rarely see."
+    lookFor: "Wall carvings of Thoth, Hathor, Isis and Tefnut, and Meroitic script, the writing of the Nubian kingdom to the south, on the outside of the temple wall."
+    goodToKnow: "Dedicated to Thoth, and much newer than Wadi es-Sebua: a Nubian king began it about 2,200 years ago as a one-room shrine, with an antechamber and gate added later. A 5 to 10 minute tuk-tuk ride from the Ramesses II temple, so wait for it if it isn't there: it's too far to walk in the heat. No electricity, so bring a good flashlight. Photo tip: golden light comes in as you leave the shrine for the courtyard, and there's a lovely view from the gate out to Lake Nasser."
     # DRAFT reasons written from Rick's recording: check and edit in your own words.
     reasons:
-      scale: "The pylon isn't massive, though it is quite complete and looks impressive. Only about half the temple behind it survives."
-      preservation: "The pylon is largely complete with good hieroglyphs and carvings on its gate walls, but the temple itself is only about half there."
+      scale: "The gate isn't massive, though it is quite complete and looks impressive. Only about half the temple behind it survives."
+      preservation: "The gate is largely complete with good hieroglyphs and carvings on its walls, but the temple itself is only about half there."
       colour: "No colour left."
-      sculpture: "No big sculptures, but good wall carvings, particularly in the back area, and a well-preserved lion."
-      uniqueness: "Not particularly unique, apart from the lion carving and the unusual script on the outer wall."
+      sculpture: "No big sculptures, but good wall carvings, particularly in the one-room shrine at the back, and a well-preserved lion."
+      uniqueness: "Not particularly unique, apart from the lion carving and the Meroitic script on the outer wall."
   - name: "Temple of Maharraqa"
     image: "/trip-pass/monuments/maharraqa-temple.jpg"
     scores: {}
