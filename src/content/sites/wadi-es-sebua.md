@@ -5,7 +5,7 @@ verdict: ""            # leave blank: worked out from the scores (override only 
 scores: { scale: 1.5, preservation: 3, colour: 2, sculpture: 3.5, uniqueness: 4.5, story: 3, access: 1 }
 # Stop-level scores follow the main temple (Ramesses II), because that is why people make the trip; Dakka and Maharraqa are worth seeing while you are there. Scores are always for Rick and Trena together. Getting there = 1 (very difficult: Lake Nasser cruise only, remote). Rules give "For enthusiasts" (reward 2.9 with a 4.5 spike).
 free: false
-draft: true            # set to false when the card is ready to publish
+draft: false           # set to false when the card is ready to publish
 lastVisited: "2026-10"
 gettingThere: "Extremely difficult. The best option is a Lake Nasser cruise, which usually departs from Aswan or Abu Simbel; there's no practical road access for independent visitors"
 thumbnail: "/trip-pass/thumbs/wadi-es-sebua.jpg"
