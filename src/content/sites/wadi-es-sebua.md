@@ -34,10 +34,18 @@ monuments:
       story: "Ramesses II's temple, lifted and moved in the 1960s to escape Lake Nasser and once a church. Interesting once explained, but the view and the sculpture did more for us on the day."
   - name: "Temple of Dakka"
     image: "/trip-pass/monuments/dakka-temple.jpg"
-    scores: {}
-    dontMiss: "The 12-metre pylon, in near-perfect condition."
-    lookFor: "Thoth, god of wisdom, honoured here as 'Lord of Pnubs'."
-    goodToKnow: "Faces north, parallel to the Nile rather than towards it. Begun by a Kushite king working alongside Ptolemy IV."
+    # Scores for Rick and Trena together. Story not scored yet. Sculpture: the recording said "2.2", saved as 2 (scores must be in half points).
+    scores: { scale: 1, preservation: 2, colour: 1, sculpture: 2, uniqueness: 1.5 }
+    dontMiss: "The inner sanctuary at the very back: wall carvings that tell a complete story, and a well-preserved carving of a lion, possibly a god, which you rarely see."
+    lookFor: "The carvings on the pylon walls where the gate stood, and an unusual script on the outside of the temple wall."
+    goodToKnow: "Much newer than Wadi es-Sebua: a Nubian king began it about 2,200 years ago. A 5 to 10 minute tuk-tuk ride from the Ramesses II temple, so wait for it if it isn't there: it's too far to walk in the heat. No electricity, so bring a good flashlight. Photo tip: golden light comes in as you leave the sanctuary for the courtyard, and there's a lovely view from the pylon out to Lake Nasser."
+    # DRAFT reasons written from Rick's recording: check and edit in your own words.
+    reasons:
+      scale: "The pylon isn't massive, though it is quite complete and looks impressive. Only about half the temple behind it survives."
+      preservation: "The pylon is largely complete with good hieroglyphs and carvings on its gate walls, but the temple itself is only about half there."
+      colour: "No colour left."
+      sculpture: "No big sculptures, but good wall carvings, particularly in the back area, and a well-preserved lion."
+      uniqueness: "Not particularly unique, apart from the lion carving and the unusual script on the outer wall."
   - name: "Temple of Maharraqa"
     image: "/trip-pass/monuments/maharraqa-temple.jpg"
     scores: {}
