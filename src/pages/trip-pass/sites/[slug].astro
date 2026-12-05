@@ -67,9 +67,37 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
 
   <div class="layout">
     <div class="main">
-      <section class="what">
-        <h2>What is it?</h2>
-        {d.summary ? <p>{d.summary}</p> : <p class="todo">Summary still to write.</p>}
+      <section class="overview card" aria-label="About this site and our score">
+        <div class="what">
+          <h2>What is it?</h2>
+          {d.summary ? <p>{d.summary}</p> : <p class="todo">Summary still to write.</p>}
+        </div>
+        {
+          unlocked && (
+            <div class="score-box">
+              <span class="label">Our honest verdict</span>
+              {scored ? (
+                <>
+                  <div class="score-main">
+                    <span class="score-num">{rewardScore(full)}</span>
+                    <span class="score-of">/ 5</span>
+                  </div>
+                  <span class="score-cap">Reward score</span>
+                  <div class="score-access">
+                    <span>Getting there</span>
+                    <b>{full.access} / 5</b>
+                  </div>
+                  <p class="reason">{d.verdict && d.verdictNote ? d.verdictNote : verdictReason(full)}</p>
+                  <button type="button" class="how-btn" data-open-scores>
+                    See how this score is calculated
+                  </button>
+                </>
+              ) : (
+                <p class="sub">Not scored yet. The scores appear here once we've agreed them.</p>
+              )}
+            </div>
+          )
+        }
       </section>
 
       <Videos videos={d.videos} title={d.title} thumbnail={d.thumbnail} />
@@ -132,51 +160,52 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
       }
     </div>
 
-    {
-      unlocked && (
-        <aside class="scorecard card" aria-labelledby="verdict-title">
-          <h2 id="verdict-title">Our honest verdict</h2>
-          {scored ? (
-            <>
-              <p class="sub">Scored 1–5 against the benchmark sites.</p>
-              <div class="rows">
-                {CRITERIA.map((c) => (
-                  <div class="row">
-                    <div class="row-head">
-                      <span class="row-label">{c.label}</span>
-                      <span class="row-score">{full[c.key]} / 5</span>
-                    </div>
-                    <div class="pips" role="img" aria-label={`${c.label}: ${full[c.key]} of 5`}>
-                      {pips(full[c.key]).map((cls) => (
-                        <span class:list={['pip', cls]} />
-                      ))}
-                    </div>
-                    <span class="bench">5 = {c.benchmark}</span>
-                  </div>
+  </div>
+
+  {
+    unlocked && scored && (
+      <dialog class="scores-dialog" id="scores-dialog" aria-labelledby="scores-title">
+        <div class="dialog-head">
+          <h2 id="scores-title">How we scored {d.title}</h2>
+          <button type="button" class="dialog-close" data-close-scores aria-label="Close">
+            ×
+          </button>
+        </div>
+        <p class="sub">Each criterion is scored 1–5 against Egypt's benchmark sites.</p>
+        <div class="rows">
+          {CRITERIA.map((c) => (
+            <div class="row">
+              <div class="row-head">
+                <span class="row-label">{c.label}</span>
+                <span class="row-score">{full[c.key]} / 5</span>
+              </div>
+              <div class="pips" role="img" aria-label={`${c.label}: ${full[c.key]} of 5`}>
+                {pips(full[c.key]).map((cls) => (
+                  <span class:list={['pip', cls]} />
                 ))}
               </div>
-              <div class="tiles">
-                <div>
-                  <span class="label">Reward</span>
-                  <span class="big">{rewardScore(full)}</span>
-                </div>
-                <div>
-                  <span class="label">Getting there</span>
-                  <span class="big">{full.access}</span>
-                </div>
-              </div>
-              <p class="reason">{d.verdict && d.verdictNote ? d.verdictNote : verdictReason(full)}</p>
-            </>
-          ) : (
-            <p class="sub">Not scored yet. The scores appear here once we've agreed them.</p>
-          )}
-        </aside>
-      )
-    }
-  </div>
+              <span class="bench">5 = {c.benchmark}</span>
+            </div>
+          ))}
+        </div>
+        <p class="calc">
+          The reward score ({rewardScore(full)}) is the average of the first six criteria. Getting there ({full.access}) is
+          scored separately, and together they give the verdict.
+        </p>
+      </dialog>
+    )
+  }
 </Layout>
 
 <script>
+  const scoresDialog = document.getElementById('scores-dialog') as HTMLDialogElement | null;
+  document.querySelectorAll('[data-open-scores]').forEach((b) => b.addEventListener('click', () => scoresDialog?.showModal()));
+  document.querySelectorAll('[data-close-scores]').forEach((b) => b.addEventListener('click', () => scoresDialog?.close()));
+  // Clicking the dimmed backdrop (outside the box) closes it too.
+  scoresDialog?.addEventListener('click', (e) => {
+    if (e.target === scoresDialog) scoresDialog.close();
+  });
+
   const KEY = 'ebyg-plan';
   const read = (): string[] => {
     try {
@@ -361,14 +390,129 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
     font-weight: 700;
     color: var(--lapis);
   }
-  .scorecard {
-    flex: 1 1 340px;
-    max-width: 420px;
+  .overview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: stretch;
     border-top: 3px solid var(--gold);
   }
-  .scorecard h2 {
+  .overview .what {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+  .overview .what h2 {
+    margin-top: 0 !important;
+  }
+  .score-box {
+    flex: 0 1 280px;
+    background: var(--papyrus);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .score-main {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .score-num {
+    font-family: 'Cinzel', serif;
+    font-size: 3.2rem;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--lapis);
+  }
+  .score-of {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .score-cap {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--lapis);
+    margin-bottom: 10px;
+  }
+  .score-access {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 0;
+    border-top: 1px solid var(--papyrus-dark);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .score-access b {
+    color: var(--lapis);
+  }
+  .score-box .reason {
+    margin: 4px 0 12px !important;
+    font-size: 0.88rem;
+  }
+  .how-btn {
+    margin-top: auto;
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--lapis);
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .how-btn:hover {
+    background: var(--lapis-dark);
+  }
+  .scores-dialog {
+    width: min(560px, 92vw);
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 22px 24px 20px;
+    border: 0;
+    border-top: 3px solid var(--gold);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+  .scores-dialog::backdrop {
+    background: rgba(30, 26, 23, 0.6);
+  }
+  .dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .dialog-head h2 {
     font-size: 1.3rem !important;
-    margin-bottom: 2px !important;
+    margin: 0 0 2px !important;
+  }
+  .dialog-close {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--papyrus);
+    color: var(--lapis);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .calc {
+    margin-top: 18px !important;
+    padding-top: 14px;
+    border-top: 1px solid var(--papyrus);
+    font-size: 0.88rem;
+    color: var(--ink-soft);
   }
   .sub {
     font-size: 0.88rem;
@@ -407,26 +551,6 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
   .bench {
     font-size: 0.8rem;
     color: var(--ink-soft);
-  }
-  .tiles {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid var(--papyrus);
-  }
-  .tiles div {
-    background: var(--papyrus);
-    border-radius: 8px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-  }
-  .big {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--lapis);
   }
   .reason {
     margin-top: 12px !important;
