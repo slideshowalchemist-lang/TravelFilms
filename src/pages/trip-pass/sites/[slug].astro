@@ -68,47 +68,57 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
   <div class="layout">
     <div class="main">
       <section class="overview card" aria-label="About this site and our score">
-        <div class="what">
-          <h2>What is it?</h2>
-          {d.summary ? <p>{d.summary}</p> : <p class="todo">Summary still to write.</p>}
+        <div class="ov-media">
+          <Videos videos={d.videos} title={d.title} thumbnail={d.thumbnail} hero />
+          {
+            d.videos.length === 0 && d.thumbnail && (
+              <figure class="still">
+                <img src={d.thumbnail} alt={d.title} />
+                <figcaption>Our film of this site is coming.</figcaption>
+              </figure>
+            )
+          }
+          {d.videos.length === 0 && !d.thumbnail && <p class="no-footage">Our footage of this site is coming.</p>}
         </div>
-        {
-          unlocked && (
-            <div class="score-box">
-              {scored ? (
-                <>
-                  <div class="score-main">
-                    <span class="score-num">{rewardScore(full)}</span>
-                    <span class="score-of">/ 5</span>
-                  </div>
-                  <span class="score-cap">Reward score</span>
-                  <div class="score-access">
-                    <span>Getting there</span>
-                    <b>{full.access} / 5</b>
-                  </div>
-                  <p class="reason">{d.verdict && d.verdictNote ? d.verdictNote : verdictReason(full)}</p>
-                  <button type="button" class="how-btn" data-open-scores>
-                    See how this score is calculated
-                  </button>
-                </>
-              ) : (
-                <p class="sub">Not scored yet. The scores appear here once we've agreed them.</p>
-              )}
-            </div>
-          )
-        }
-      </section>
 
-      <Videos videos={d.videos} title={d.title} thumbnail={d.thumbnail} />
-      {
-        d.videos.length === 0 && d.thumbnail && (
-          <figure class="still">
-            <img src={d.thumbnail} alt={d.title} />
-            <figcaption>Our film of this site is coming.</figcaption>
-          </figure>
-        )
-      }
-      {d.videos.length === 0 && !d.thumbnail && <p class="no-footage card">Our footage of this site is coming.</p>}
+        <div class="ov-text">
+          <div class="what">
+            <h2>What is it?</h2>
+            {d.summary ? <p>{d.summary}</p> : <p class="todo">Summary still to write.</p>}
+          </div>
+          {
+            unlocked && (
+              <div class="score-box">
+                {scored ? (
+                  <>
+                    <div class="score-left">
+                      <div class="score-main">
+                        <span class="score-num">{rewardScore(full)}</span>
+                        <span class="score-of">/ 5</span>
+                      </div>
+                      <span class="score-cap">Reward score</span>
+                    </div>
+                    <div class="score-right">
+                      <div class="score-access">
+                        <span>Getting there</span>
+                        <b>{full.access} / 5</b>
+                      </div>
+                      <p class="reason">{d.verdict && d.verdictNote ? d.verdictNote : verdictReason(full)}</p>
+                      <button type="button" class="how-btn" data-open-scores>
+                        See how this score is calculated
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <p class="sub">Not scored yet. The scores appear here once we've agreed them.</p>
+                )}
+              </div>
+            )
+          }
+        </div>
+
+        {unlocked && <MonumentRows monuments={d.monuments} />}
+      </section>
 
       {
         Content ? (
@@ -130,8 +140,6 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
           </div>
         )
       }
-
-      {unlocked && <MonumentRows monuments={d.monuments} />}
 
       {
         unlocked && (d.timeNeeded || d.gettingThere || d.tip) && (
@@ -390,28 +398,46 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
     color: var(--lapis);
   }
   .overview {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 22px 26px;
+    align-items: start;
     border-top: 3px solid var(--gold);
+    margin-top: 0;
   }
-  .overview .what {
-    flex: 1 1 320px;
+  @media (max-width: 800px) {
+    .overview {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .ov-media {
     min-width: 0;
+  }
+  .ov-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
   .overview .what h2 {
     margin-top: 0 !important;
   }
   .score-box {
-    flex: 0 1 280px;
     background: var(--papyrus);
     border: 1px solid var(--gold);
     border-radius: 10px;
-    padding: 16px 18px;
+    padding: 14px 18px;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    align-items: center;
+  }
+  .score-left {
+    flex: 0 0 auto;
+  }
+  .score-right {
+    flex: 1 1 200px;
+    min-width: 0;
   }
   .score-main {
     display: flex;
@@ -435,14 +461,12 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--lapis);
-    margin-bottom: 10px;
   }
   .score-access {
     display: flex;
     justify-content: space-between;
     width: 100%;
-    padding: 8px 0;
-    border-top: 1px solid var(--papyrus-dark);
+    padding: 0 0 6px;
     font-size: 0.9rem;
     color: var(--ink-soft);
   }
@@ -454,7 +478,7 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
     font-size: 0.88rem;
   }
   .how-btn {
-    margin-top: auto;
+    margin-top: 0;
     width: 100%;
     min-height: 44px;
     border: 0;

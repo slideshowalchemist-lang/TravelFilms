@@ -2,13 +2,13 @@
 import type { Site } from '~/lib/sites';
 import { thumbUrl, watchUrl } from '~/lib/sites';
 
-interface Props { videos: Site['data']['videos']; title: string; thumbnail?: string }
-const { videos, title, thumbnail } = Astro.props;
+interface Props { videos: Site['data']['videos']; title: string; thumbnail?: string; hero?: boolean }
+const { videos, title, thumbnail, hero = false } = Astro.props;
 // Newest footage first.
 const sorted = [...videos].sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 ---
 {sorted.length > 0 && (
-  <div class="videos">
+  <div class:list={['videos', { hero }]}>
     {sorted.map((v, i) => (
       <a class="video" href={watchUrl(v.id, v.start)} target="_blank" rel="noopener">
         <span class="img">
@@ -25,6 +25,8 @@ const sorted = [...videos].sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 
 <style>
   .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin: 20px 0; }
+  .hero { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+  .hero .video:first-child { grid-column: 1 / -1; }
   .video { text-decoration: none; color: var(--ink-soft); font-size: 0.8rem; }
   .img { position: relative; display: block; aspect-ratio: 16/9; border: 1px solid var(--gold); border-radius: 4px; overflow: hidden; background: var(--lapis-dark); }
   .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
