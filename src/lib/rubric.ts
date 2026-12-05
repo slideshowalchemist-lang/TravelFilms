@@ -3,13 +3,13 @@
 // Criteria 1–6 are the reward of visiting; criterion 7 is the effort of getting there.
 
 export const CRITERIA = [
-  { key: 'scale', label: 'Scale & wow', short: 'Scale', benchmark: 'Karnak hypostyle hall, Abu Simbel façade' },
-  { key: 'preservation', label: 'Preservation', short: 'Preservation', benchmark: 'Dendera, Medinet Habu' },
-  { key: 'colour', label: 'Colour', short: 'Colour', benchmark: 'Nefertari, Sennefer' },
-  { key: 'sculpture', label: 'Sculpture & rock-cut features', short: 'Sculpture', benchmark: 'Abu Simbel, Meresankh III' },
-  { key: 'uniqueness', label: 'Uniqueness', short: 'Uniqueness', benchmark: 'Nothing else like it in Egypt' },
-  { key: 'story', label: 'Story', short: 'Story', benchmark: 'A story everyone wants to hear' },
-  { key: 'access', label: 'Getting there', short: 'Getting there', benchmark: 'Ramesseum: minutes away, car park at the gate' },
+  { key: 'scale', label: 'Scale & wow', short: 'Scale', benchmark: 'Karnak hypostyle hall, Abu Simbel façade', one: 'Small, easy to walk past', three: 'Impressive, holds your attention' },
+  { key: 'preservation', label: 'Preservation', short: 'Preservation', benchmark: 'Dendera, Medinet Habu', one: 'Mostly ruined or reconstructed', three: 'Good in parts, damage obvious' },
+  { key: 'colour', label: 'Colour', short: 'Colour', benchmark: 'Nefertari, Sennefer', one: 'No paint left', three: 'Traces in protected spots' },
+  { key: 'sculpture', label: 'Sculpture & rock-cut features', short: 'Sculpture', benchmark: 'Abu Simbel, Meresankh III', one: 'Flat walls only', three: 'A few statues or a rock-cut chamber' },
+  { key: 'uniqueness', label: 'Uniqueness', short: 'Uniqueness', benchmark: 'Nothing else like it in Egypt', one: 'Seen better elsewhere', three: "Has one thing you won't see elsewhere" },
+  { key: 'story', label: 'Story', short: 'Story', benchmark: 'A story everyone wants to hear', one: 'No hook for a non-expert', three: 'Interesting once explained' },
+  { key: 'access', label: 'Getting there', short: 'Getting there', benchmark: 'Ramesseum: minutes away, car park at the gate', one: 'Long, costly or awkward detour', three: 'Half-day trip or a separate transfer' },
 ] as const;
 
 export type CriterionKey = (typeof CRITERIA)[number]['key'];

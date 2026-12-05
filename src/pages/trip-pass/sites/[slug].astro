@@ -99,11 +99,6 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
                       <span class="score-cap">Reward score</span>
                     </div>
                     <div class="score-right">
-                      <div class="score-access">
-                        <span>Getting there</span>
-                        <b>{full.access} / 5</b>
-                      </div>
-                      <p class="reason">{d.verdict && d.verdictNote ? d.verdictNote : verdictReason(full)}</p>
                       <button type="button" class="how-btn" data-open-scores>
                         See how this score is calculated
                       </button>

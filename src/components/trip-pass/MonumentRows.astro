@@ -139,27 +139,38 @@ const LINES = [
 
       <details class="key">
         <summary>How we score, and what earns a 5</summary>
-        <ol class="scale" aria-label="Scores run from 1 to 5">
-          {STEPS.map((st) => (
-            <li class={`step s${st.n}`}>
-              <span class="step-n">{st.n}</span>
-              <span class="step-bar" aria-hidden="true" />
-              {st.text && <span class="step-text">{st.text}</span>}
-            </li>
-          ))}
-        </ol>
-        <p class="key-note">
-          Each bar compares the monument with Egypt's benchmark sites. The <b>reward score</b> is the average of the
-          six.
-        </p>
-        <dl class="bench-list">
-          {REWARD.map((c) => (
-            <div>
-              <dt>{c.short}</dt>
-              <dd>{c.benchmark}</dd>
-            </div>
-          ))}
-        </dl>
+        <div class="key-panel">
+          <p class="key-intro">
+            Every monument is scored from 1 to 5 on six criteria. We compare it with Egypt's best sites, not with how
+            much we enjoyed the day. A <b>5</b> means as good as the benchmark sites named for that criterion, and a{' '}
+            <b>3</b> is solid and rewarding. Half points are allowed. The <b>reward score</b> is the average of the six.
+          </p>
+          <div class="lvl-head" aria-hidden="true">
+            <span />
+            <span>A 1 looks like</span>
+            <span>A 3 looks like</span>
+            <span>A 5 looks like</span>
+          </div>
+          <dl class="lvl-list">
+            {REWARD.map((c) => (
+              <div class="lvl-row">
+                <dt>{c.label}</dt>
+                <dd class="lvl l1">
+                  <span class="lvl-tag">1</span>
+                  {c.one}
+                </dd>
+                <dd class="lvl l3">
+                  <span class="lvl-tag">3</span>
+                  {c.three}
+                </dd>
+                <dd class="lvl l5">
+                  <span class="lvl-tag">5</span>
+                  {c.benchmark}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </details>
     </section>
   )
@@ -327,65 +338,83 @@ const LINES = [
     font-size: 0.85rem;
     color: var(--gold);
   }
-  .key .scale {
-    margin-top: 12px;
+  .key-panel {
+    margin-top: 10px;
+    padding: 16px 18px 18px;
+    background: var(--papyrus);
+    color: var(--ink);
+    border-radius: 8px;
   }
-  .key .step-n,
-  .key .step-text,
-  .key-note,
-  .key-note b,
-  .key .bench-list dt,
-  .key .bench-list dd {
-    color: var(--papyrus);
+  .key-intro {
+    margin: 0 0 14px !important;
+    font-size: 0.92rem;
+    line-height: 1.5;
   }
-  .scale {
+  .lvl-head,
+  .lvl-row {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: 150px repeat(3, minmax(0, 1fr));
     gap: 6px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
   }
-  .step {
+  .lvl-head {
+    margin-bottom: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sandstone);
+  }
+  .lvl-list {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 6px;
+    margin: 0;
   }
-  .step-n {
+  .lvl-row dt {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--lapis);
+    color: #fff;
     font-weight: 700;
-    color: var(--lapis);
-    font-size: 1rem;
-    line-height: 1;
-  }
-  .step-bar {
-    height: 10px;
-    border-radius: 3px;
-    background: var(--gold);
-  }
-  .s1 .step-bar {
-    opacity: 0.25;
-  }
-  .s2 .step-bar {
-    opacity: 0.42;
-  }
-  .s3 .step-bar {
-    opacity: 0.6;
-  }
-  .s4 .step-bar {
-    opacity: 0.8;
-  }
-  .step-text {
-    font-size: 0.8rem;
+    font-size: 0.88rem;
     line-height: 1.25;
+  }
+  .lvl {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    line-height: 1.3;
     color: var(--ink);
   }
-  .key-note {
-    margin: 12px 0 0 !important;
-    font-size: 0.85rem;
-    color: var(--ink-soft);
+  .lvl-tag {
+    display: none;
+    font-weight: 700;
+    margin-right: 6px;
   }
-  .key-note b {
-    color: var(--lapis);
+  .l1 {
+    background: #efe6c9;
+  }
+  .l3 {
+    background: #e0c987;
+  }
+  .l5 {
+    background: var(--gold);
+    color: var(--lapis-dark);
+    font-weight: 700;
+  }
+  @media (max-width: 760px) {
+    .lvl-head {
+      display: none;
+    }
+    .lvl-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lvl-tag {
+      display: inline;
+    }
   }
   .bench {
     margin-top: 8px;
