@@ -34,8 +34,8 @@ monuments:
       story: "Ramesses II's temple, lifted and moved in the 1960s to escape Lake Nasser and once a church. Interesting once explained, but the view and the sculpture did more for us on the day."
   - name: "Temple of Dakka"
     image: "/trip-pass/monuments/dakka-temple.jpg"
-    # Scores for Rick and Trena together. Story not scored yet. Sculpture: the recording said "2.2", saved as 2 (scores must be in half points).
-    scores: { scale: 1, preservation: 2, colour: 1, sculpture: 2, uniqueness: 1.5 }
+    # Scores for Rick and Trena together. Sculpture: the recording said "2.2", saved as 2 (scores must be in half points).
+    scores: { scale: 1, preservation: 2, colour: 1, sculpture: 2, uniqueness: 1.5, story: 3 }
     dontMiss: "The one-room shrine at the back: wall carvings that tell a complete story, and a well-preserved carving of a lion, possibly a god, which you rarely see."
     lookFor: "Wall carvings of Thoth, Hathor, Isis and Tefnut, and Meroitic script, the writing of the Nubian kingdom to the south, on the outside of the temple wall."
     goodToKnow: "Dedicated to Thoth, and much newer than Wadi es-Sebua: a Nubian king began it about 2,200 years ago as a one-room shrine, with an antechamber and gate added later. A 5 to 10 minute tuk-tuk ride from the Ramesses II temple, so wait for it if it isn't there: it's too far to walk in the heat. No electricity, so bring a good flashlight. Photo tip: golden light comes in as you leave the shrine for the courtyard, and there's a lovely view from the gate out to Lake Nasser."
@@ -46,6 +46,7 @@ monuments:
       colour: "No colour left."
       sculpture: "No big sculptures, but good wall carvings, particularly in the one-room shrine at the back, and a well-preserved lion."
       uniqueness: "Not particularly unique, apart from the lion carving and the Meroitic script on the outer wall."
+      story: "Begun by a Nubian king about 2,200 years ago, then moved stone by stone to save it from Lake Nasser. A good story, but not one that makes you want to stand there longer."
   - name: "Temple of Maharraqa"
     image: "/trip-pass/monuments/maharraqa-temple.jpg"
     scores: {}
