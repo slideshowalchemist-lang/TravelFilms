@@ -6,7 +6,7 @@ scores: {}              # one set of scores for the whole stop, e.g. { scale: 4,
 # Rick scored the Ramesses II temple only (below, under monuments), and Getting there = 1 (very difficult: boat only, remote). Trena has not scored yet. Rules give "For enthusiasts" (reward 2.9 with a 4.5 spike). Decide the stop-level scores and any override once Dakka and Maharraqa are scored.
 free: false
 draft: true            # set to false when the card is ready to publish
-lastVisited: ""        # e.g. "2026-10"
+lastVisited: "2026-10"
 gettingThere: "Only as a stop on a Lake Nasser cruise; there's no practical road access for independent visitors"
 thumbnail: "/trip-pass/thumbs/wadi-es-sebua.jpg"
 tip: "Take a torch for the dark inner chambers of the Ramesses II temple, and use a tuk-tuk between the three temples, which are a long way apart in the heat."
