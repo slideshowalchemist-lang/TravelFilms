@@ -130,18 +130,18 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
                 <text x="197" y="52" class="m-label" text-anchor="end">Aswan</text>
               </g>
 
-              <g class="pin" data-pin="new-kalabsha" tabindex="0" role="link" aria-label="Go to New Kalabsha">
+              <a class="pin" href="/trip-pass/sites/new-kalabsha" data-pin="new-kalabsha" aria-label="Open New Kalabsha">
                 <circle cx="212" cy="140" r="12" />
                 <text x="190" y="146" class="m-label" text-anchor="end">New Kalabsha</text>
-              </g>
-              <g class="pin" data-pin="wadi-es-sebua" tabindex="0" role="link" aria-label="Go to Wadi es-Sebua">
+              </a>
+              <a class="pin" href="/trip-pass/sites/wadi-es-sebua" data-pin="wadi-es-sebua" aria-label="Open Wadi es-Sebua">
                 <circle cx="216" cy="312" r="12" />
                 <text x="194" y="318" class="m-label" text-anchor="end">Wadi es-Sebua</text>
-              </g>
-              <g class="pin" data-pin="amada" tabindex="0" role="link" aria-label="Go to Amada">
+              </a>
+              <a class="pin" href="/trip-pass/sites/amada" data-pin="amada" aria-label="Open Amada">
                 <circle cx="222" cy="412" r="12" />
                 <text x="200" y="418" class="m-label" text-anchor="end">Amada</text>
-              </g>
+              </a>
 
               <g class="m-end">
                 <circle cx="212" cy="556" r="9" />
@@ -153,7 +153,7 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
             <span class="k-dot k-site"></span> Sites you can open
             <span class="k-dot k-ref"></span> For reference
           </p>
-          <p class="map-note">Schematic only, not to scale.</p>
+          <p class="map-note">Click a site to open it. Schematic only, not to scale.</p>
         </aside>
       </div>
     </div>
@@ -272,7 +272,12 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     map.hidden = !lake;
     if (lake) {
       const shown = new Set(list.map((c) => c.id));
-      map.querySelectorAll<SVGElement>('[data-pin]').forEach((p) => p.classList.toggle('off', !shown.has(p.dataset.pin!)));
+      map.querySelectorAll<SVGElement>('[data-pin]').forEach((p) => {
+        const off = !shown.has(p.dataset.pin!);
+        p.classList.toggle('off', off);
+        if (off) p.setAttribute('tabindex', '-1');
+        else p.removeAttribute('tabindex');
+      });
     }
     document.getElementById('tp-count')!.innerHTML = `<strong>${list.length}</strong> of ${cards.length} sites`;
     document.getElementById('tp-empty')!.hidden = list.length > 0;
@@ -325,7 +330,7 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     render();
   });
 
-  // Map pins: hover or focus lights up the card, click scrolls to it. Hovering a card lights its pin.
+  // Map pins are links to the site page. Hover or focus lights up the card; hovering a card lights its pin.
   const mapEl = document.getElementById('tp-map')!;
   const cardFor = (id: string) => document.getElementById(`card-${id}`);
   const light = (id: string, on: boolean) => {
@@ -338,14 +343,6 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     p.addEventListener('mouseleave', () => light(id, false));
     p.addEventListener('focus', () => light(id, true));
     p.addEventListener('blur', () => light(id, false));
-    const go = () => cardFor(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    p.addEventListener('click', go);
-    p.addEventListener('keydown', (e) => {
-      if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') {
-        e.preventDefault();
-        go();
-      }
-    });
   });
   const grid = document.getElementById('tp-grid')!;
   grid.addEventListener('mouseover', (e) => {
@@ -757,6 +754,7 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
   .pin {
     cursor: pointer;
     outline: none;
+    text-decoration: none;
   }
   .pin circle {
     fill: var(--gold);
@@ -777,6 +775,7 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
   }
   .pin.off {
     opacity: 0.3;
+    pointer-events: none;
   }
   .map-key {
     display: flex;
