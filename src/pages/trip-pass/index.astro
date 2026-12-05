@@ -114,7 +114,47 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
       <p id="tp-empty" class="card empty" hidden>
         No sites match all of those. Try lowering a minimum score or clearing a filter.
       </p>
-      <div id="tp-grid" class="grid"></div>
+      <div class="results-body" id="tp-body">
+        <div id="tp-grid" class="grid"></div>
+        <aside id="tp-map" class="lake-map card" aria-labelledby="map-title" hidden>
+          <h2 id="map-title">Where they are</h2>
+          <p class="map-sub">Lake Nasser, north to south</p>
+          <svg viewBox="0 0 300 600" role="img" aria-label="Schematic map of Lake Nasser: Aswan at the top, then New Kalabsha, Wadi es-Sebua and Amada, with Abu Simbel at the bottom">
+            <rect x="0" y="0" width="300" height="600" rx="10" class="m-land" />
+            <path class="m-lake" d="M120 18 C150 8 178 24 172 62 C166 100 190 130 186 170 C182 215 150 240 154 290 C158 340 196 360 190 410 C184 455 150 480 156 520 C160 550 150 575 138 586 C118 570 112 548 116 520 C122 470 100 440 106 396 C112 350 76 326 84 276 C92 226 70 196 84 150 C96 108 100 70 104 40 C106 28 112 22 120 18 Z" />
+            <path class="m-route" d="M130 40 C128 120 140 190 130 270 C124 340 150 380 140 440 C134 490 136 540 134 568" />
+
+            <g class="m-end">
+              <circle cx="130" cy="44" r="8" />
+              <text x="150" y="49" class="m-label">Aswan</text>
+              <text x="150" y="65" class="m-note">cruise starts or ends</text>
+            </g>
+
+            <g class="pin" data-pin="new-kalabsha" tabindex="0" role="link" aria-label="Go to New Kalabsha">
+              <circle cx="128" cy="130" r="11" />
+              <text x="206" y="136" class="m-label" text-anchor="start">New Kalabsha</text>
+            </g>
+            <g class="pin" data-pin="wadi-es-sebua" tabindex="0" role="link" aria-label="Go to Wadi es-Sebua">
+              <circle cx="136" cy="300" r="11" />
+              <text x="206" y="306" class="m-label" text-anchor="start">Wadi es-Sebua</text>
+            </g>
+            <g class="pin" data-pin="amada" tabindex="0" role="link" aria-label="Go to Amada">
+              <circle cx="146" cy="400" r="11" />
+              <text x="206" y="406" class="m-label" text-anchor="start">Amada</text>
+            </g>
+
+            <g class="m-end">
+              <circle cx="134" cy="560" r="8" />
+              <text x="154" y="565" class="m-label">Abu Simbel</text>
+            </g>
+          </svg>
+          <p class="map-key">
+            <span class="k-dot k-site"></span> Sites you can open
+            <span class="k-dot k-ref"></span> For reference
+          </p>
+          <p class="map-note">Schematic only, not to scale.</p>
+        </aside>
+      </div>
     </div>
   </div>
 
@@ -173,30 +213,15 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
   const esc = (s: string) =>
     s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-  function pips(n: number) {
-    let out = '';
-    for (let i = 1; i <= 5; i++) {
-      const cls = n >= i ? 'on' : n >= i - 0.5 ? 'half' : '';
-      out += `<span class="pip ${cls}"></span>`;
-    }
-    return out;
-  }
-
   function cardHtml(c: Card, inPlan: boolean) {
     const verdict = c.verdict
       ? `<span class="verdict v-${c.verdict}">${esc(verdicts[c.verdict])}</span>`
       : `<span class="unscored">Not scored yet</span>`;
-    const scores =
-      c.reward !== null
-        ? `<div class="scores" role="img" aria-label="${esc(criteria.map((k) => `${k.short} ${c.scores[k.key]} of 5`).join(', '))}">${criteria
-            .map((k) => `<div class="score-row"><span>${esc(k.short)}</span><span class="pips">${pips(c.scores[k.key])}</span></div>`)
-            .join('')}</div>`
-        : '';
-    const fact = [c.timeNeeded, c.gettingThere].filter(Boolean).map(esc).join(' · ');
     const thumb = c.thumb
       ? `<img src="${esc(c.thumb)}" alt="" loading="lazy" />`
       : `<span class="no-footage">Footage coming</span>`;
-    return `<article class="site card">
+    const reward = c.reward !== null ? `<span class="rw" title="Reward score">${c.reward}</span>` : '';
+    return `<article class="site card" id="card-${esc(c.id)}" data-card="${esc(c.id)}">
       <a class="thumb" href="/trip-pass/sites/${esc(c.id)}" tabindex="-1" aria-hidden="true">${thumb}</a>
       <div class="body">
         <div class="head">
@@ -204,17 +229,15 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
             <span class="eyebrow">${esc(regionName[c.region] ?? '')}${c.group ? ' · ' + esc(c.group) : ''}</span>
             <h3><a href="/trip-pass/sites/${esc(c.id)}">${esc(c.title)}</a></h3>
           </div>
-          ${verdict}
+          <div class="tags">${verdict}${reward}</div>
         </div>
-        ${scores}
-        ${fact ? `<p class="fact">${fact}</p>` : ''}
-        ${c.draft ? '<span class="draft">Draft</span>' : ''}
         <div class="actions">
           <a class="btn-outline" href="/trip-pass/sites/${esc(c.id)}">View site</a>
           <button type="button" class="${inPlan ? 'btn-added' : 'btn-add'}" data-plan="${esc(c.id)}" aria-pressed="${inPlan}">
             ${inPlan ? 'Added to plan' : '+ Add to plan'}
           </button>
         </div>
+        ${c.draft ? '<span class="draft">Draft</span>' : ''}
       </div>
     </article>`;
   }
@@ -233,6 +256,14 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     list = [...list].sort((a, b) => val(b) - val(a) || (b.reward ?? -1) - (a.reward ?? -1));
 
     document.getElementById('tp-grid')!.innerHTML = list.map((c) => cardHtml(c, plan.includes(c.id))).join('');
+    const lake = state.region === 'lake-nasser';
+    document.getElementById('tp-body')!.classList.toggle('has-map', lake);
+    const map = document.getElementById('tp-map')!;
+    map.hidden = !lake;
+    if (lake) {
+      const shown = new Set(list.map((c) => c.id));
+      map.querySelectorAll<SVGElement>('[data-pin]').forEach((p) => p.classList.toggle('off', !shown.has(p.dataset.pin!)));
+    }
     document.getElementById('tp-count')!.innerHTML = `<strong>${list.length}</strong> of ${cards.length} sites`;
     document.getElementById('tp-empty')!.hidden = list.length > 0;
   }
@@ -282,6 +313,38 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     const plan = readPlan();
     writePlan(plan.includes(id) ? plan.filter((x) => x !== id) : [...plan, id]);
     render();
+  });
+
+  // Map pins: hover or focus lights up the card, click scrolls to it. Hovering a card lights its pin.
+  const mapEl = document.getElementById('tp-map')!;
+  const cardFor = (id: string) => document.getElementById(`card-${id}`);
+  const light = (id: string, on: boolean) => {
+    cardFor(id)?.classList.toggle('hl', on);
+    mapEl.querySelector(`[data-pin="${id}"]`)?.classList.toggle('hl', on);
+  };
+  mapEl.querySelectorAll<SVGElement>('[data-pin]').forEach((p) => {
+    const id = p.dataset.pin!;
+    p.addEventListener('mouseenter', () => light(id, true));
+    p.addEventListener('mouseleave', () => light(id, false));
+    p.addEventListener('focus', () => light(id, true));
+    p.addEventListener('blur', () => light(id, false));
+    const go = () => cardFor(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    p.addEventListener('click', go);
+    p.addEventListener('keydown', (e) => {
+      if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') {
+        e.preventDefault();
+        go();
+      }
+    });
+  });
+  const grid = document.getElementById('tp-grid')!;
+  grid.addEventListener('mouseover', (e) => {
+    const id = (e.target as HTMLElement).closest<HTMLElement>('[data-card]')?.dataset.card;
+    if (id) mapEl.querySelector(`[data-pin="${id}"]`)?.classList.add('hl');
+  });
+  grid.addEventListener('mouseout', (e) => {
+    const id = (e.target as HTMLElement).closest<HTMLElement>('[data-card]')?.dataset.card;
+    if (id) mapEl.querySelector(`[data-pin="${id}"]`)?.classList.remove('hl');
   });
 
   render();
@@ -531,42 +594,25 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     font-style: italic;
     white-space: nowrap;
   }
-  .grid :global(.scores) {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .grid :global(.score-row) {
+  .grid :global(.tags) {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .grid :global(.rw) {
+    min-width: 40px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--lapis-dark);
+    font-weight: 700;
     font-size: 0.8rem;
-    color: var(--ink-soft);
+    text-align: center;
   }
-  .grid :global(.score-row > span:first-child) {
-    width: 92px;
-  }
-  .grid :global(.pips) {
-    display: flex;
-    gap: 3px;
-  }
-  .grid :global(.pip) {
-    width: 18px;
-    height: 8px;
-    border-radius: 2px;
-    background: var(--papyrus);
-  }
-  .grid :global(.pip.on) {
-    background: var(--lapis);
-  }
-  .grid :global(.pip.half) {
-    background: linear-gradient(90deg, var(--lapis) 50%, var(--papyrus) 50%);
-  }
-  .grid :global(.fact) {
-    font-size: 0.88rem;
-    margin: 0 !important;
-    padding-top: 8px;
-    border-top: 1px solid var(--papyrus);
+  .grid :global(.site.hl) {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
   }
   .grid :global(.draft) {
     align-self: flex-start;
@@ -579,7 +625,6 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
   .grid :global(.actions) {
     display: flex;
     gap: 8px;
-    margin-top: auto;
   }
   .grid :global(.actions > *) {
     flex: 1;
@@ -607,6 +652,140 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     border: 1px solid var(--gold);
     background: var(--papyrus);
     color: var(--lapis);
+  }
+  .results-body.has-map {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 380px);
+    gap: 22px;
+    align-items: start;
+  }
+  .has-map .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* With the map beside them, cards become slim rows: thumbnail on the left, name and buttons on the right */
+  .has-map .grid :global(.site) {
+    flex-direction: row;
+  }
+  .has-map .grid :global(.thumb) {
+    flex: 0 0 40%;
+    aspect-ratio: auto;
+    min-height: 150px;
+  }
+  .lake-map {
+    position: sticky;
+    top: 20px;
+    border-top: 3px solid var(--gold);
+  }
+  .lake-map h2 {
+    font-size: 1.2rem !important;
+    margin: 0 !important;
+  }
+  .map-sub,
+  .map-note {
+    margin: 2px 0 10px !important;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .map-note {
+    margin: 6px 0 0 !important;
+    font-size: 0.78rem;
+  }
+  .lake-map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .m-land {
+    fill: var(--papyrus);
+  }
+  .m-lake {
+    fill: var(--lapis);
+    opacity: 0.3;
+  }
+  .m-route {
+    fill: none;
+    stroke: var(--lapis);
+    stroke-width: 2;
+    stroke-dasharray: 5 5;
+    opacity: 0.6;
+  }
+  .m-label {
+    font: 700 15px 'Lato', sans-serif;
+    fill: var(--lapis);
+  }
+  .m-note {
+    font: 400 11px 'Lato', sans-serif;
+    fill: var(--ink-soft);
+  }
+  .m-end circle {
+    fill: #fff;
+    stroke: var(--lapis);
+    stroke-width: 3;
+  }
+  .pin {
+    cursor: pointer;
+    outline: none;
+  }
+  .pin circle {
+    fill: var(--gold);
+    stroke: var(--lapis-dark);
+    stroke-width: 3;
+    transition: r 0.12s;
+  }
+  .pin:hover circle,
+  .pin:focus circle,
+  .pin.hl circle {
+    r: 15;
+  }
+  .pin.hl .m-label,
+  .pin:hover .m-label,
+  .pin:focus .m-label {
+    fill: var(--lapis-dark);
+    text-decoration: underline;
+  }
+  .pin.off {
+    opacity: 0.3;
+  }
+  .map-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    align-items: center;
+    margin: 10px 0 0 !important;
+    font-size: 0.82rem;
+  }
+  .k-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: -1px;
+  }
+  .k-site {
+    background: var(--gold);
+    border: 2px solid var(--lapis-dark);
+  }
+  .k-ref {
+    background: #fff;
+    border: 2px solid var(--lapis);
+  }
+  @media (max-width: 760px) {
+    .results-body.has-map {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lake-map {
+      order: -1;
+      position: static;
+    }
+    .has-map .grid :global(.site) {
+      flex-direction: column;
+    }
+    .has-map .grid :global(.thumb) {
+      flex: none;
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+    }
   }
   .offer-wrap {
     margin-top: 56px;
