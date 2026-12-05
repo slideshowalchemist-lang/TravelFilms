@@ -2,12 +2,12 @@
 title: "Wadi es-Sebua"
 region: lake-nasser
 verdict: ""            # leave blank: worked out from the scores (override only if you must)
-scores: {}              # one set of scores for the whole stop, e.g. { scale: 4, preservation: 4, colour: 1, sculpture: 2, uniqueness: 3, story: 3, access: 3 }
-# Rick scored the Ramesses II temple only (below, under monuments), and Getting there = 1 (very difficult: boat only, remote). Scores are always given for Rick and Trena together. Rules give "For enthusiasts" (reward 2.9 with a 4.5 spike). Decide the stop-level scores and any override once Dakka and Maharraqa are scored.
+scores: { scale: 1.5, preservation: 3, colour: 2, sculpture: 3.5, uniqueness: 4.5, story: 3, access: 1 }
+# Stop-level scores follow the main temple (Ramesses II), because that is why people make the trip; Dakka and Maharraqa are worth seeing while you are there. Scores are always for Rick and Trena together. Getting there = 1 (very difficult: Lake Nasser cruise only, remote). Rules give "For enthusiasts" (reward 2.9 with a 4.5 spike).
 free: false
 draft: true            # set to false when the card is ready to publish
 lastVisited: "2026-10"
-gettingThere: "Only as a stop on a Lake Nasser cruise; there's no practical road access for independent visitors"
+gettingThere: "Extremely difficult. The best option is a Lake Nasser cruise, which usually departs from Aswan or Abu Simbel; there's no practical road access for independent visitors"
 thumbnail: "/trip-pass/thumbs/wadi-es-sebua.jpg"
 tip: "Take a torch for the dark inner chambers of the Ramesses II temple, and use a tuk-tuk between the three temples, which are a long way apart in the heat."
 timeNeeded: "1.5–2 hrs"   # Rick spent about 45 minutes at the Ramesses II temple alone; confirm the total for all three
@@ -49,8 +49,18 @@ monuments:
       story: "Begun by a Nubian king about 2,200 years ago, then moved stone by stone to save it from Lake Nasser. A good story, but not one that makes you want to stand there longer."
   - name: "Temple of Maharraqa"
     image: "/trip-pass/monuments/maharraqa-temple.jpg"
-    scores: {}
-    dontMiss: "The stone spiral staircase in one corner, still climbing to the roof."
-    lookFor: "The small columned hall of a Roman temple to Isis and Serapis that was never finished."
-    goodToKnow: "The smallest of the three. It first stood on the southern frontier of Roman Egypt."
+    # Scores for Rick and Trena together. Preservation and sculpture confirmed as 1 each; story 3.
+    scores: { scale: 1, preservation: 1, colour: 1, sculpture: 1, uniqueness: 4, story: 3 }
+    dontMiss: "The spiral staircase in the front corner of the court (you may enter from the back, so look for it on your way through): climb it to the roof for a view over the desert and back up to the Temple of Dakka on the hill."
+    lookFor: "The staircase itself, the only known spiral staircase in an Egyptian temple, and the plain round columns of the court, with no carvings or colour because the temple was never finished."
+    goodToKnow: "A couple of minutes by tuk-tuk down the hill from Dakka. You wouldn't visit it on its own, but the staircase and the roof view make it worth the stop. Photo tip: the front of the temple opens out onto Lake Nasser, with sandstone walls, desert and the lake in one frame."
+    # DRAFT reasons written from Rick's recording: check and edit in your own words.
+    reasons:
+      scale: "Much smaller than the other two temples: only a small one-room court."
+      preservation: "Poor. The columns are in good condition at the top, but there is little else left standing."
+      colour: "No colour at all."
+      sculpture: "No sculptures, and no noticeable hieroglyphs or carvings on the columns."
+      uniqueness: "The spiral staircase winding up to the roof is something you don't see in other temples, and the view from the top makes it a unique visit."
+      story: "A Roman temple to Isis and Serapis, never finished, built on the southern frontier of Roman Egypt, where Rome and the kingdom of Meroë agreed a permanent border. Only the inner court with columns on three sides was completed, which is why it is so plain. Moved in the 1960s to escape Lake Nasser. An interesting story once explained, but less dramatic than the other two temples."
+
 ---
