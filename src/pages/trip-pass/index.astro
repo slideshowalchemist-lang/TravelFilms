@@ -104,7 +104,8 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     <div class="results">
       <div class="results-bar">
         <p id="tp-count" aria-live="polite"></p>
-        <div class="sort" data-filter="sort">
+        <p id="tp-order" class="order-note" hidden>In order along the lake, north to south</p>
+        <div class="sort" id="tp-sort" data-filter="sort">
           <span>Sort by</span>
           <button type="button" class="chip" data-value="reward" aria-pressed="true">Reward</button>
           <button type="button" class="chip" data-value="colour" aria-pressed="false">Colour</button>
@@ -118,36 +119,36 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
         <div id="tp-grid" class="grid"></div>
         <aside id="tp-map" class="lake-map card" aria-labelledby="map-title" hidden>
           <h2 id="map-title">Where they are</h2>
-          <p class="map-sub">Lake Nasser, north to south</p>
-          <svg viewBox="0 0 300 600" role="img" aria-label="Schematic map of Lake Nasser: Aswan at the top, then New Kalabsha, Wadi es-Sebua and Amada, with Abu Simbel at the bottom">
-            <rect x="0" y="0" width="300" height="600" rx="10" class="m-land" />
-            <path class="m-lake" d="M120 18 C150 8 178 24 172 62 C166 100 190 130 186 170 C182 215 150 240 154 290 C158 340 196 360 190 410 C184 455 150 480 156 520 C160 550 150 575 138 586 C118 570 112 548 116 520 C122 470 100 440 106 396 C112 350 76 326 84 276 C92 226 70 196 84 150 C96 108 100 70 104 40 C106 28 112 22 120 18 Z" />
-            <path class="m-route" d="M130 40 C128 120 140 190 130 270 C124 340 150 380 140 440 C134 490 136 540 134 568" />
+          <p class="map-sub">Lake Nasser, north to south (Aswan and Abu Simbel for reference)</p>
+          <div class="map-canvas">
+            <svg viewBox="0 0 300 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schematic map of Lake Nasser: Aswan at the top, then New Kalabsha, Wadi es-Sebua and Amada, with Abu Simbel at the bottom">
+              <path class="m-lake" d="M200 18 C199 25 199 40 196 60 C193 80 184 112 182 140 C180 168 187 202 186 230 C185 258 176 280 176 310 C176 340 184 378 186 410 C188 442 185 475 186 500 C187 525 192 545 194 560 C196 575 199 583 200 588 L220 588 C222 583 226 575 230 560 C234 545 237 525 242 500 C247 475 256 442 258 410 C260 378 256 340 256 310 C256 280 260 258 258 230 C256 202 245 168 242 140 C239 112 242 80 240 60 C238 40 230 25 228 18 Z" />
+              <path class="m-route" d="M214 18 C215 25 218 40 218 60 C218 80 211 112 212 140 C213 168 221 202 222 230 C223 258 216 280 216 310 C216 340 222 378 222 410 C222 442 216 475 214 500 C212 525 213 545 212 560 C211 575 210 583 210 588" />
 
-            <g class="m-end">
-              <circle cx="130" cy="44" r="8" />
-              <text x="150" y="49" class="m-label">Aswan</text>
-              <text x="150" y="65" class="m-note">cruise starts or ends</text>
-            </g>
+              <g class="m-end">
+                <circle cx="217" cy="46" r="9" />
+                <text x="197" y="52" class="m-label" text-anchor="end">Aswan</text>
+              </g>
 
-            <g class="pin" data-pin="new-kalabsha" tabindex="0" role="link" aria-label="Go to New Kalabsha">
-              <circle cx="128" cy="130" r="11" />
-              <text x="206" y="136" class="m-label" text-anchor="start">New Kalabsha</text>
-            </g>
-            <g class="pin" data-pin="wadi-es-sebua" tabindex="0" role="link" aria-label="Go to Wadi es-Sebua">
-              <circle cx="136" cy="300" r="11" />
-              <text x="206" y="306" class="m-label" text-anchor="start">Wadi es-Sebua</text>
-            </g>
-            <g class="pin" data-pin="amada" tabindex="0" role="link" aria-label="Go to Amada">
-              <circle cx="146" cy="400" r="11" />
-              <text x="206" y="406" class="m-label" text-anchor="start">Amada</text>
-            </g>
+              <g class="pin" data-pin="new-kalabsha" tabindex="0" role="link" aria-label="Go to New Kalabsha">
+                <circle cx="212" cy="140" r="12" />
+                <text x="190" y="146" class="m-label" text-anchor="end">New Kalabsha</text>
+              </g>
+              <g class="pin" data-pin="wadi-es-sebua" tabindex="0" role="link" aria-label="Go to Wadi es-Sebua">
+                <circle cx="216" cy="312" r="12" />
+                <text x="194" y="318" class="m-label" text-anchor="end">Wadi es-Sebua</text>
+              </g>
+              <g class="pin" data-pin="amada" tabindex="0" role="link" aria-label="Go to Amada">
+                <circle cx="222" cy="412" r="12" />
+                <text x="200" y="418" class="m-label" text-anchor="end">Amada</text>
+              </g>
 
-            <g class="m-end">
-              <circle cx="134" cy="560" r="8" />
-              <text x="154" y="565" class="m-label">Abu Simbel</text>
-            </g>
-          </svg>
+              <g class="m-end">
+                <circle cx="212" cy="556" r="9" />
+                <text x="192" y="562" class="m-label" text-anchor="end">Abu Simbel</text>
+              </g>
+            </svg>
+          </div>
           <p class="map-key">
             <span class="k-dot k-site"></span> Sites you can open
             <span class="k-dot k-ref"></span> For reference
@@ -202,6 +203,8 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     window.dispatchEvent(new Event('plan-changed'));
   };
 
+  const LAKE_ORDER = ['new-kalabsha', 'wadi-es-sebua', 'amada'];
+
   const state = {
     region: data.regions.some((r: any) => r.slug === data.startRegion) ? data.startRegion : 'all',
     verdicts: [] as string[],
@@ -254,6 +257,13 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     const val = (c: Card) =>
       state.sort === 'colour' ? (c.scores.colour ?? -1) : state.sort === 'access' ? (c.scores.access ?? -1) : (c.reward ?? -1);
     list = [...list].sort((a, b) => val(b) - val(a) || (b.reward ?? -1) - (a.reward ?? -1));
+    // On the Lake Nasser view the cards follow the map, north to south.
+    if (state.region === 'lake-nasser') {
+      const at = (c: Card) => (LAKE_ORDER.includes(c.id) ? LAKE_ORDER.indexOf(c.id) : LAKE_ORDER.length);
+      list = [...list].sort((a, b) => at(a) - at(b));
+    }
+    document.getElementById('tp-sort')!.hidden = state.region === 'lake-nasser';
+    document.getElementById('tp-order')!.hidden = state.region !== 'lake-nasser';
 
     document.getElementById('tp-grid')!.innerHTML = list.map((c) => cardHtml(c, plan.includes(c.id))).join('');
     const lake = state.region === 'lake-nasser';
@@ -509,6 +519,14 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     font-size: 0.9rem;
     color: var(--ink-soft);
   }
+  .sort[hidden] {
+    display: none;
+  }
+  .order-note {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
   .empty {
     text-align: center;
   }
@@ -655,9 +673,9 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
   }
   .results-body.has-map {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(290px, 380px);
+    grid-template-columns: minmax(0, 1fr) 300px;
     gap: 22px;
-    align-items: start;
+    align-items: stretch;
   }
   .has-map .grid {
     grid-template-columns: minmax(0, 1fr);
@@ -667,14 +685,40 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     flex-direction: row;
   }
   .has-map .grid :global(.thumb) {
-    flex: 0 0 40%;
+    flex: 0 0 56%;
     aspect-ratio: auto;
-    min-height: 150px;
+    min-height: 190px;
+  }
+  .has-map .grid :global(.head) {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .has-map .grid :global(.actions) {
+    flex-wrap: wrap;
+  }
+  .has-map .grid :global(.actions > *) {
+    min-width: 110px;
   }
   .lake-map {
-    position: sticky;
-    top: 20px;
+    display: flex;
+    flex-direction: column;
     border-top: 3px solid var(--gold);
+    padding-bottom: 14px;
+  }
+  .lake-map[hidden] {
+    display: none;
+  }
+  /* The map canvas takes whatever height is left, so the map ends level with the last card */
+  .map-canvas {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 340px;
+  }
+  .map-canvas svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
   .lake-map h2 {
     font-size: 1.2rem !important;
@@ -690,14 +734,6 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     margin: 6px 0 0 !important;
     font-size: 0.78rem;
   }
-  .lake-map svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .m-land {
-    fill: var(--papyrus);
-  }
   .m-lake {
     fill: var(--lapis);
     opacity: 0.3;
@@ -710,12 +746,8 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     opacity: 0.6;
   }
   .m-label {
-    font: 700 15px 'Lato', sans-serif;
+    font: 700 17px 'Lato', sans-serif;
     fill: var(--lapis);
-  }
-  .m-note {
-    font: 400 11px 'Lato', sans-serif;
-    fill: var(--ink-soft);
   }
   .m-end circle {
     fill: #fff;
@@ -776,7 +808,10 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     }
     .lake-map {
       order: -1;
-      position: static;
+    }
+    .map-canvas {
+      flex: none;
+      height: 460px;
     }
     .has-map .grid :global(.site) {
       flex-direction: column;
