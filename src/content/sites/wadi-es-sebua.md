@@ -45,13 +45,3 @@ monuments:
     lookFor: "The small columned hall of a Roman temple to Isis and Serapis that was never finished."
     goodToKnow: "The smallest of the three. It first stood on the southern frontier of Roman Egypt."
 ---
-
-Wadi es-Sebua is one of those places that's incredibly hard to get to. You can't really drive there. You need to be on a boat, which is why we took the SAI up Lake Nasser.
-
-The entrance is the best part. Big statues of Ramesses II at the front gate, then a walkway with sphinxes on both sides as you walk up to the main pylon. The hieroglyphs on the sphinxes and the pylon are clear and well preserved. What stood out was how many of the sphinxes and statues were covered in bird poo.
-
-Past the sphinxes you walk into another section that looks a bit like a hypostyle hall, with tall statues of Ramesses II cut into the facade. We weren't expecting it, but the guardian brought out a baby crocodile, so watch out for that one. For a fee you can have a pat.
-
-Further inside there are carvings on the wall with a little colour left, some reds and blues. They're not in the best condition. It's worth walking right to the back, where there are lots of well-preserved images, just no colour. Take a torch, because there's no lighting in the dark areas.
-
-When you leave, take your time. Stand at the top of the stairs and look back along the sphinxes. It's probably one of the most spectacular views, and it's very isolated: red sand, the blue water of Lake Nasser, and the desert mountains in the distance.
