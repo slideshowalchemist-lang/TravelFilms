@@ -1,6 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HomeSection from '~/components/HomeSection.astro';
+import ScoringShowcase from '~/components/ScoringShowcase.astro';
 import { TRIP_PASS_OPEN } from '~/data/tripPassStatus';
 
 const metadata = {
@@ -33,14 +34,15 @@ const metadata = {
       title="Know which sites are worth your time"
       action={TRIP_PASS_OPEN ? { text: "See what's inside", href: '/trip-pass' } : { text: 'Coming soon' }}
       cards={[
-        { title: 'Our honest verdict', text: 'Unmissable, worth it, for enthusiasts, or if you have time. A score out of 5 on every site, broken down so you can see why.' },
-        { title: "What it's really like", text: 'The scale, the crowds, the heat, the feeling of standing there, in our own words.' },
+        { title: "What it's really like", text: 'The scale, the crowds, the heat and the feeling of standing there, in our own words, plus what not to miss and what to look for.' },
         { title: 'How long to allow', text: 'Time on site, getting there and practical tips, so you can plan your days properly.' },
         { title: 'Our own footage', text: 'See each site in our films before you decide whether it makes your list.' },
       ]}
     >
       Egypt is a big trip, and you only get so many days there. We're not Egyptologists, just two passionate travellers
-      who've been four times. The trip pass is everything we wish we'd known before our first visit.
+      who've been four times. The trip pass is everything we wish we'd known before our first visit: a straight verdict
+      on every site, from unmissable to one to see if you have time.
+      <ScoringShowcase slot="feature" />
     </HomeSection>
 
     <!-- EGYPT FILMS -->

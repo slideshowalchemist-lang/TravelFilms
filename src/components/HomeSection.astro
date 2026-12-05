@@ -27,6 +27,7 @@ const { eyebrow, title, action, cards } = Astro.props;
     }
   </div>
   <p class="hs__lede"><slot /></p>
+  <slot name="feature" />
   <div class="hs__cards">
     {
       cards.map((c) =>
