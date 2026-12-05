@@ -49,8 +49,19 @@ monuments:
       story: "Begun by a Nubian king about 2,200 years ago, then moved stone by stone to save it from Lake Nasser. A good story, but not one that makes you want to stand there longer."
   - name: "Temple of Maharraqa"
     image: "/trip-pass/monuments/maharraqa-temple.jpg"
-    scores: {}
-    dontMiss: "The stone spiral staircase in one corner, still climbing to the roof."
-    lookFor: "The small columned hall of a Roman temple to Isis and Serapis that was never finished."
-    goodToKnow: "The smallest of the three. It first stood on the southern frontier of Roman Egypt."
+    # Scores for Rick and Trena together. Story not scored yet. The recording was unclear on preservation (1 or 1.5) and sculpture; saved as preservation 1.5, sculpture 1.
+    scores: { scale: 1, preservation: 1.5, colour: 1, sculpture: 1, uniqueness: 4 }
+    dontMiss: "The spiral staircase: climb it to the roof for a view over the desert and back up to the Temple of Dakka on the hill."
+    lookFor: "The staircase itself, the only known spiral staircase in an Egyptian temple, and the plain round columns of the court, with no carvings or colour because the temple was never finished."
+    goodToKnow: "A couple of minutes by tuk-tuk down the hill from Dakka. You wouldn't visit it on its own, but the staircase and the roof view make it worth the stop. Photo tip: the front of the temple opens out onto Lake Nasser, with sandstone walls, desert and the lake in one frame."
+    # DRAFT reasons written from Rick's recording: check and edit in your own words.
+    reasons:
+      scale: "Much smaller than the other two temples: only a small one-room court."
+      preservation: "In poor repair. The columns are in good condition at the top, but there is little else left standing."
+      colour: "No colour at all."
+      sculpture: "No sculptures, and no noticeable hieroglyphs or carvings on the columns."
+      uniqueness: "The spiral staircase winding up to the roof is something you don't see in other temples, and the view from the top makes it a unique visit."
+      # Story reason drafted from research (Rick asked for this): check it, then add a story score above.
+      story: "A Roman temple to Isis and Serapis that was never finished, built on the southern frontier of Roman Egypt, where Rome and the kingdom of Meroë agreed a permanent border. Moved in the 1960s to escape Lake Nasser."
+
 ---
