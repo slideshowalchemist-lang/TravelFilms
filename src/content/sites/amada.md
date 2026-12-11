@@ -1,6 +1,7 @@
 ---
 title: "Amada"
 region: lake-nasser
+thumbnail: "/trip-pass/thumbs/amada.jpg"
 verdict: ""            # leave blank: worked out from the scores (override only if you must)
 scores: {}              # one set of scores for the whole stop, e.g. { scale: 4, preservation: 4, colour: 1, sculpture: 2, uniqueness: 3, story: 3, access: 3 }
 free: false
@@ -9,7 +10,8 @@ lastVisited: ""        # e.g. "2026-10"
 gettingThere: "Only as a stop on a Lake Nasser cruise; there's no practical road access for independent visitors"
 timeNeeded: "1–1.5 hrs"   # rough placeholder (the three monuments together), confirm
 summary: "Two temples and a tomb on one quiet Lake Nasser shore: the Temple of Amada, the oldest Egyptian temple in Nubia, Ramesses II's rock-cut Temple of Derr, and the painted Tomb of Pennut — all saved from the rising waters by the UNESCO Nubian rescue campaign."
-videos: []             # one film for the whole stop, e.g. [{ id: "YOUTUBE_ID", year: 2026 }]
+videos:
+  - { id: "HqErwqJrqK8", year: 2026 }
 # DRAFT lines below, condensed from our earlier write-up: check and edit in your own words.
 # Images: save frame grabs to public/trip-pass/monuments/ and add an image: line to each monument.
 # Reasons: once scored, add a reasons: block (see new-kalabsha.md) to fill the "Why these scores?" panel.
