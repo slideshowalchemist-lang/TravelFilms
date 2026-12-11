@@ -683,8 +683,9 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
   }
   .has-map .grid :global(.thumb) {
     flex: 0 0 56%;
-    aspect-ratio: auto;
-    min-height: 190px;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    align-self: flex-start;
   }
   .has-map .grid :global(.head) {
     flex-direction: column;
