@@ -3,12 +3,12 @@
 // Criteria 1–6 are the reward of visiting; criterion 7 is the effort of getting there.
 
 export const CRITERIA = [
-  { key: 'scale', label: 'Scale & wow', short: 'Scale', benchmark: 'Karnak hypostyle hall, Abu Simbel façade', one: 'Small, easy to walk past', three: 'Impressive, holds your attention' },
-  { key: 'preservation', label: 'Preservation', short: 'Preservation', benchmark: 'Dendera, Medinet Habu', one: 'Mostly ruined or reconstructed', three: 'Good in parts, damage obvious' },
-  { key: 'colour', label: 'Colour', short: 'Colour', benchmark: 'Nefertari, Sennefer', one: 'No paint left', three: 'Traces in protected spots' },
-  { key: 'sculpture', label: 'Sculpture & rock-cut features', short: 'Sculpture', benchmark: 'Abu Simbel, Meresankh III', one: 'Flat walls only', three: 'A few statues or a rock-cut chamber' },
-  { key: 'uniqueness', label: 'Uniqueness', short: 'Uniqueness', benchmark: 'Nothing else like it in Egypt', one: 'Seen better elsewhere', three: "Has one thing you won't see elsewhere" },
-  { key: 'story', label: 'Story', short: 'Story', benchmark: 'A story everyone wants to hear', one: 'No hook for a non-expert', three: 'Interesting once explained' },
+  { key: 'scale', label: 'Scale & wow', short: 'Scale', benchmark: 'Khufu Pyramid (Giza Plateau)', one: 'Small, easy to walk past', three: 'Impressive, holds your attention' },
+  { key: 'preservation', label: 'Preservation', short: 'Preservation', benchmark: 'Tomb of Nefertari (Valley of the Queens)', one: 'Mostly ruined or reconstructed', three: 'Good in parts, damage obvious' },
+  { key: 'colour', label: 'Colour', short: 'Colour', benchmark: 'Temple of Khnum (Esna)', one: 'No paint left', three: 'Traces in protected spots' },
+  { key: 'sculpture', label: 'Sculpture & rock-cut features', short: 'Sculpture', benchmark: 'Temple of Ramesses II (Abu Simbel)', one: 'Flat walls only', three: 'A few statues or a rock-cut chamber' },
+  { key: 'uniqueness', label: 'Uniqueness', short: 'Uniqueness', benchmark: 'Medinet Habu', one: 'Seen better elsewhere', three: "Has one thing you won't see elsewhere" },
+  { key: 'story', label: 'Story', short: 'Story', benchmark: 'Karnak Temple', one: 'No hook for a non-expert', three: 'Interesting once explained' },
   { key: 'access', label: 'Getting there', short: 'Getting there', benchmark: 'Ramesseum: minutes away, car park at the gate', one: 'Long, costly or awkward detour', three: 'Half-day trip or a separate transfer' },
 ] as const;
 

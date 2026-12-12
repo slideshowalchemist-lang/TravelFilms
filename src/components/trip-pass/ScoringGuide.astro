@@ -71,6 +71,7 @@ const reward = showScore && isScored(scores) ? rewardScore(scores) : null;
             <li>
               <strong>{c.label}</strong>
               <span>{BLURB[c.key]}</span>
+              <span class="bm">Our 5: <b>{c.benchmark}</b></span>
             </li>
           ))
         }
@@ -117,6 +118,8 @@ const reward = showScore && isScored(scores) ? rewardScore(scores) : null;
   .crit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .crit li { background: var(--papyrus); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; }
   .crit strong { color: var(--lapis); font-size: 0.9rem; }
+  .crit .bm { margin-top: auto; padding-top: 6px; font-size: 0.78rem; color: var(--ink-soft); }
+  .crit .bm b { color: var(--lapis-dark); }
   .side { background: var(--papyrus); border-radius: 10px; padding: 12px 14px; }
   h4 { margin: 0 0 6px; font-size: 0.95rem; color: var(--lapis); }
   .fine { font-size: 0.84rem; color: var(--ink-soft); margin: 0 0 10px; }
