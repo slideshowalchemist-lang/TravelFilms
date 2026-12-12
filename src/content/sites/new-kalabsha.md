@@ -31,10 +31,17 @@ monuments:
   # Add each image to public/trip-pass/monuments/ and uncomment its image: line; scores and reasons once agreed.
   - name: "Beit el-Wali"
     image: "/trip-pass/monuments/beit-el-wali.jpg"
-    scores: {}
+    scores: { scale: 1.5, preservation: 2.5, colour: 2, sculpture: 2, uniqueness: 2.5 }
     dontMiss: "The forecourt reliefs of Nubians bringing tribute to Ramesses II: giraffes, monkeys, leopard skins, ivory and gold."
     lookFor: "Original colour still bright on the reliefs in the small inner hall."
     goodToKnow: "A small rock-cut temple from early in Ramesses II's reign. Its name means 'House of the Holy Man'."
+    # DRAFT reasons for Rick to check and edit; story score and reason still to agree
+    reasons:
+      scale: "A small rock-cut temple, modest next to the benchmark, the Khufu Pyramid at Giza."
+      preservation: "It was relocated, so it is not too bad. We rated it the same as the Temple of Kalabsha, against the benchmark, the Tomb of Nefertari."
+      colour: "There is some colour in here: nice reds, browns and blues. The benchmark is the Temple of Khnum at Esna."
+      sculpture: "There are some rock-cut sculptures inside. They are not well defined, but a couple look quite good, and the back wall has a triad of figures. The benchmark is the Temple of Ramesses II at Abu Simbel."
+      uniqueness: "Not particularly unique, apart from the view of Lake Nasser from the hill as you walk out. We rated it the same as the Temple of Kalabsha, against the benchmark, Medinet Habu."
   - name: "Temple of Ptah, Garf Hussein"
     image: "/trip-pass/monuments/garf-hussein.jpg"
     scores: {}
