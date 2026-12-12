@@ -45,10 +45,17 @@ monuments:
       story: "The first of Ramesses II's Nubian temples, built as part of Egypt's control of the region. Its forecourt reliefs show him battling Nubians and receiving their tribute. The benchmark is Karnak Temple."
   - name: "Temple of Ptah, Garf Hussein"
     image: "/trip-pass/monuments/garf-hussein.jpg"
-    scores: {}
+    scores: { scale: 3, preservation: 2.5, colour: 1, sculpture: 3.5, uniqueness: 3 }
     dontMiss: "The statue pillars of Ramesses II rescued from the temple's forecourt."
     lookFor: "Ptah, the creator god of Memphis, honoured alongside the king."
     goodToKnow: "Built for Ramesses II by his viceroy Setau. Only part of the rock-cut temple was saved; the rest was left to the lake."
+    # DRAFT reasons for Rick to check and edit; story still to agree
+    reasons:
+      scale: "One of our favourites on the island. Solid, but modest next to the benchmark, the Khufu Pyramid at Giza."
+      preservation: "The statues are in fair condition for their age and the move. The benchmark is the Tomb of Nefertari."
+      colour: "No colour. The benchmark is the Temple of Khnum at Esna."
+      sculpture: "Some really nice statues of Ramesses II at the front, and some really nice columns, pretty good overall. The benchmark is the Temple of Ramesses II at Abu Simbel."
+      uniqueness: "There are nice carvings and hieroglyphs inside, but what sets it apart is seeing the Ramesses II statues. The benchmark is Medinet Habu."
   - name: "Kiosk of Qertassi"
     image: "/trip-pass/monuments/qertassi-kiosk.jpg"
     scores: { scale: 1.5, preservation: 1.5, colour: 1, sculpture: 2, uniqueness: 1.5, story: 2 }
