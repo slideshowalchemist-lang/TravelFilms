@@ -4,7 +4,7 @@ region: lake-nasser
 verdict: ""            # leave blank: worked out from the scores (override only if you must)
 scores: { scale: 2, preservation: 2, colour: 1, sculpture: 2, uniqueness: 2, story: 4, access: 1.5 }   # other scores are the averages of the five scored monuments, rounded to the nearest half point. Story is scored for the whole island (the Nubian rescue), not averaged (the monument average is 2.6). Original note: one set of scores for the whole stop, e.g. { scale: 4, preservation: 4, colour: 1, sculpture: 2, uniqueness: 3, story: 3, access: 3 }
 free: false
-draft: true            # set to false when the card is ready to publish
+draft: false
 lastVisited: ""        # e.g. "2026-10"
 thumbnail: "/trip-pass/thumbs/new-kalabsha.jpg"
 gettingThere: "Lake Nasser cruise stop, or about 30 min by car from Aswan to the High Dam, then a 15-min motorboat across"   # drive + boat times from tour operators, confirm
