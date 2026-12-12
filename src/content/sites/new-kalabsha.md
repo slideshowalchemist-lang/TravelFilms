@@ -51,10 +51,17 @@ monuments:
     goodToKnow: "Built for Ramesses II by his viceroy Setau. Only part of the rock-cut temple was saved; the rest was left to the lake."
   - name: "Kiosk of Qertassi"
     image: "/trip-pass/monuments/qertassi-kiosk.jpg"
-    scores: {}
+    scores: { scale: 1.5, preservation: 1.5, colour: 1, sculpture: 2, uniqueness: 1.5 }
     dontMiss: "The two Hathor-headed columns framing the entrance."
     lookFor: "The floral capitals on the slender columns, a smaller cousin of Trajan's Kiosk at Philae."
     goodToKnow: "A small Roman-era kiosk that was never finished. It once stood beside the sandstone quarries at Qertassi."
+    # DRAFT reasons for Rick to check and edit; story score and reason still to agree
+    reasons:
+      scale: "Only a kiosk, and not particularly large. Modest next to the benchmark, the Khufu Pyramid at Giza."
+      preservation: "It was relocated, but there is not much left: just bits and pieces. The benchmark is the Tomb of Nefertari."
+      colour: "No colour left. The benchmark is the Temple of Khnum at Esna."
+      sculpture: "Really nice columns topped with lotus flowers, some on the square pylons, and impressive carvings of Hathor. The benchmark is the Temple of Ramesses II at Abu Simbel."
+      uniqueness: "It stands out on its incline, with the Hathor columns perched on top, but it is not super unique. The benchmark is Medinet Habu."
   - name: "Temple of Dedwen"
     image: "/trip-pass/monuments/dedwen-temple.jpg"
     scores: {}
