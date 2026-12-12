@@ -65,11 +65,13 @@ monuments:
       story: "A small, unfinished Roman-era kiosk that once stood near the sandstone quarries at Qertassi, before being moved here to save it from the lake. The benchmark is Karnak Temple."
   - name: "Temple of Dedwen"
     image: "/trip-pass/monuments/dedwen-temple.jpg"
-    scores: { scale: 1, colour: 1, sculpture: 1, uniqueness: 1 }
-    # DRAFT reasons for Rick to check and edit; preservation and story still to agree
+    scores: { scale: 1, preservation: 1, colour: 1, sculpture: 1, uniqueness: 1, story: 1.5 }
+    # DRAFT reasons for Rick to check and edit; check the story line
     reasons:
       scale: "Not much here: an entrance, some rocks and one room. The benchmark is the Khufu Pyramid at Giza."
+      preservation: "Quite poor. Little remains beyond the entrance and one room. The benchmark is the Tomb of Nefertari."
       colour: "No colour. The benchmark is the Temple of Khnum at Esna."
       sculpture: "No sculpture or rock-cut features apart from the entrance. The benchmark is the Temple of Ramesses II at Abu Simbel."
       uniqueness: "Very little to set it apart. The benchmark is Medinet Habu."
+      story: "A small chapel to the Nubian serpent god Dedwen, which stood inside the outer wall of the Temple of Kalabsha and was moved here with it. The benchmark is Karnak Temple."
 ---
