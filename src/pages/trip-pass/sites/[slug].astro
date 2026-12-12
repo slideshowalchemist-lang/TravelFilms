@@ -7,6 +7,7 @@ import Layout from '~/layouts/TripPassLayout.astro';
 import Verdict from '~/components/trip-pass/Verdict.astro';
 import Videos from '~/components/trip-pass/Videos.astro';
 import MonumentRows from '~/components/trip-pass/MonumentRows.astro';
+import ScoringGuide from '~/components/trip-pass/ScoringGuide.astro';
 import { regionBySlug } from '~/data/regions';
 import { getSites, isVisible, verdictOf } from '~/lib/sites';
 import { CRITERIA, isScored, rewardScore, verdictReason } from '~/lib/rubric';
@@ -37,7 +38,7 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
 ---
 
 <Layout tripPass wide title={d.title} description={d.summary}>
-  <a class="back" href={`/trip-pass?region=${region.slug}`}>← Back to all sites</a>
+  <a class="back" href={`/trip-pass?region=${region.slug}`}>← Back to {region.name} sites</a>
   <span class="eyebrow stop">{region.name}{d.group ? ` · ${d.group}` : ''}</span>
 
   {
@@ -67,6 +68,8 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
 
   <div class="layout">
     <div class="main">
+      <ScoringGuide title={d.title} verdict={verdict} scores={d.scores} showScore={unlocked} />
+
       <section class="overview card" aria-label="About this site and our score">
         <div class="ov-media">
           <Videos videos={d.videos} title={d.title} thumbnail={d.thumbnail} hero />

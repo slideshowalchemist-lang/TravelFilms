@@ -1,0 +1,125 @@
+---
+// "How to read our ratings": shown on each site page, where the scores and verdict actually appear.
+import { CRITERIA, VERDICT_LABELS, isScored, rewardScore, type VerdictKey } from '~/lib/rubric';
+
+interface Props {
+  title: string;
+  verdict: VerdictKey | '';
+  scores?: Parameters<typeof isScored>[0];
+  /** Show this site's own reward score (only for visitors who can see scores). */
+  showScore?: boolean;
+}
+const { title, verdict, scores, showScore = false } = Astro.props;
+
+const SIX = CRITERIA.filter((c) => c.key !== 'access');
+const BLURB: Record<string, string> = {
+  scale: 'How big and impressive it feels the moment you arrive.',
+  preservation: 'How much still stands, and how crisp the carvings are.',
+  colour: 'Any original paint left, and how vivid it is.',
+  sculpture: 'Statues, colossi and chambers cut straight from the rock.',
+  uniqueness: 'What you’ll see here that you can’t see anywhere else.',
+  story: 'The human or dramatic hook that makes it matter.',
+};
+const RULES: Record<string, string> = {
+  unmissable: 'Reward 4.0 or more, or a perfect 5 for scale or uniqueness.',
+  'worth-it': 'Reward 3.0 to 3.9, and reasonably easy to reach.',
+  enthusiasts: 'Good reward but hard to reach, or one standout feature.',
+  'if-you-have-time': 'Lower reward for the effort.',
+};
+const reward = showScore && isScored(scores) ? rewardScore(scores) : null;
+---
+
+<section class="guide card" aria-labelledby="guide-title">
+  <h2 id="guide-title">How to read our ratings</h2>
+  <div class="cols">
+    <div class="col">
+      <span class="n" aria-hidden="true">1</span>
+      <h3>Scored from 1 to 5</h3>
+      <p>
+        Every site is rated on the same six things. A 5 means as good as the best in Egypt (Karnak, Abu Simbel, Nefertari),
+        not just “we liked it”.
+      </p>
+    </div>
+    <div class="col">
+      <span class="n" aria-hidden="true">2</span>
+      <h3>The reward score</h3>
+      <p>
+        The six ratings are averaged into one reward score.{
+          reward !== null && (
+            <>
+              {' '}
+              For {title} it’s <b class="pill">{reward}</b>.
+            </>
+          )
+        }
+      </p>
+    </div>
+    <div class="col">
+      <span class="n" aria-hidden="true">3</span>
+      <h3>The verdict</h3>
+      <p>The reward score plus how hard the site is to reach gives you a plain verdict, from Unmissable to If you have time.</p>
+    </div>
+  </div>
+
+  <details>
+    <summary>See the six ratings and the four verdicts</summary>
+    <div class="detail">
+      <ul class="crit">
+        {
+          SIX.map((c) => (
+            <li>
+              <strong>{c.label}</strong>
+              <span>{BLURB[c.key]}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="fine">
+        <strong>Getting there</strong> is scored separately. It doesn’t change the reward score, but it does shape the verdict.
+      </p>
+      <ul class="vlist">
+        {
+          Object.entries(VERDICT_LABELS).map(([key, label]) => (
+            <li class:list={[{ here: key === verdict }]}>
+              <span class={`vp v-${key}`}>{label}</span>
+              <span>{RULES[key]}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </details>
+</section>
+
+<style>
+  .guide { padding: 14px 20px; margin: 0 0 18px; }
+  h2 { margin: 0 0 10px; font-size: 1.05rem; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .col { position: relative; padding-left: 38px; }
+  .n {
+    position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--lapis); color: #fff;
+    display: grid; place-items: center; font-family: 'Cinzel', serif; font-weight: 700; font-size: 0.9rem;
+  }
+  h3 { margin: 0 0 4px; font-size: 1rem; }
+  .col p { margin: 0; font-size: 0.9rem; }
+  .pill { background: var(--gold); color: var(--lapis-dark); padding: 1px 8px; border-radius: 999px; }
+  details { margin-top: 14px; border-top: 1px solid var(--papyrus-dark); padding-top: 6px; }
+  summary { cursor: pointer; font-weight: 700; color: var(--lapis); font-size: 0.92rem; list-style: none; min-height: 34px; display: flex; align-items: center; gap: 6px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '▾'; font-size: 0.8rem; transition: transform 0.15s; }
+  details[open] summary::after { transform: rotate(180deg); }
+  .detail { padding: 6px 0 2px; }
+  .crit { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .crit li { background: var(--papyrus); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; }
+  .crit strong { color: var(--lapis); font-size: 0.9rem; }
+  .fine { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 12px; }
+  .vlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .vlist li { display: flex; gap: 10px; align-items: center; font-size: 0.86rem; padding: 4px 6px; border-radius: 8px; }
+  .vlist li.here { background: var(--papyrus); }
+  .vlist .vp { flex: 0 0 124px; text-align: center; }
+  .vp { font-weight: 700; font-size: 0.74rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; display: inline-block; }
+  .vp.v-unmissable { background: var(--gold); color: var(--lapis-dark); }
+  .vp.v-worth-it { background: var(--lapis); color: var(--papyrus); }
+  .vp.v-enthusiasts { background: #fff; color: var(--lapis); border: 1px solid var(--lapis); }
+  .vp.v-if-you-have-time { background: #fff; color: var(--ink-soft); border: 1px solid var(--ink-soft); }
+</style>
