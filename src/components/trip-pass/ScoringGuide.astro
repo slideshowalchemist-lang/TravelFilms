@@ -36,8 +36,9 @@ const reward = showScore && isScored(scores) ? rewardScore(scores) : null;
       <span class="n" aria-hidden="true">1</span>
       <h3>Scored from 1 to 5</h3>
       <p>
-        Every site is rated on the same six things. A 5 means as good as the best in Egypt (Karnak, Abu Simbel, Nefertari),
-        not just “we liked it”.
+        Every site is rated on the same six things. A 5 simply means we were very impressed with what we saw, and that
+        becomes our benchmark for that criterion at every other site. A 1 doesn’t mean we didn’t enjoy it, only that this is
+        how it compared with the benchmark.
       </p>
     </div>
     <div class="col">
@@ -74,19 +75,23 @@ const reward = showScore && isScored(scores) ? rewardScore(scores) : null;
           ))
         }
       </ul>
-      <p class="fine">
-        <strong>Getting there</strong> is scored separately. It doesn’t change the reward score, but it does shape the verdict.
-      </p>
-      <ul class="vlist">
-        {
-          Object.entries(VERDICT_LABELS).map(([key, label]) => (
-            <li class:list={[{ here: key === verdict }]}>
-              <span class={`vp v-${key}`}>{label}</span>
-              <span>{RULES[key]}</span>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="side">
+        <h4>Reward score and verdict</h4>
+        <p class="fine">
+          The reward score is the average of the six ratings. <strong>Getting there</strong> is scored separately: it doesn’t
+          change the reward score, but it does shape the verdict.
+        </p>
+        <ul class="vlist">
+          {
+            Object.entries(VERDICT_LABELS).map(([key, label]) => (
+              <li class:list={[{ here: key === verdict }]}>
+                <span class={`vp v-${key}`}>{label}</span>
+                <span>{RULES[key]}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </details>
 </section>
@@ -108,15 +113,22 @@ const reward = showScore && isScored(scores) ? rewardScore(scores) : null;
   summary::-webkit-details-marker { display: none; }
   summary::after { content: '▾'; font-size: 0.8rem; transition: transform 0.15s; }
   details[open] summary::after { transform: rotate(180deg); }
-  .detail { padding: 6px 0 2px; }
-  .crit { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .detail { padding: 8px 0 2px; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .crit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .crit li { background: var(--papyrus); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; }
   .crit strong { color: var(--lapis); font-size: 0.9rem; }
-  .fine { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 12px; }
+  .side { background: var(--papyrus); border-radius: 10px; padding: 12px 14px; }
+  h4 { margin: 0 0 6px; font-size: 0.95rem; color: var(--lapis); }
+  .fine { font-size: 0.84rem; color: var(--ink-soft); margin: 0 0 10px; }
   .vlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .vlist li { display: flex; gap: 10px; align-items: center; font-size: 0.86rem; padding: 4px 6px; border-radius: 8px; }
-  .vlist li.here { background: var(--papyrus); }
-  .vlist .vp { flex: 0 0 124px; text-align: center; }
+  .vlist li { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; font-size: 0.84rem; padding: 6px 8px; border-radius: 8px; }
+  .vlist li.here { background: #fff; box-shadow: 0 0 0 2px var(--gold); }
+  @media (max-width: 900px) {
+    .detail { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .crit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   .vp { font-weight: 700; font-size: 0.74rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; display: inline-block; }
   .vp.v-unmissable { background: var(--gold); color: var(--lapis-dark); }
   .vp.v-worth-it { background: var(--lapis); color: var(--papyrus); }
