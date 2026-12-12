@@ -6,8 +6,8 @@ export const prerender = false;
 import Layout from '~/layouts/TripPassLayout.astro';
 import PassOffer from '~/components/trip-pass/PassOffer.astro';
 import { REGIONS } from '~/data/regions';
-import { CRITERIA, VERDICT_LABELS } from '~/lib/rubric';
-import { cardData, getSites } from '~/lib/sites';
+import { CRITERIA, REWARD_KEYS, VERDICT_LABELS, isScored, rewardScore } from '~/lib/rubric';
+import { cardData, getSites, verdictOf } from '~/lib/sites';
 
 const sites = await getSites();
 const regionOrder = REGIONS.map((r) => r.slug as string);
@@ -17,14 +17,41 @@ const cards = sites
 const scoredCount = cards.filter((c) => c.reward !== null).length;
 const startRegion = Astro.url.searchParams.get('region') ?? 'all';
 
+const LUXOR_BOTH = { slug: 'luxor', name: 'Luxor — both banks', blurb: 'Karnak and Luxor Temple on the East Bank; the Valleys of the Kings and Queens, the nobles’ tombs and the great mortuary temples on the West Bank.' };
+const regionList = REGIONS.flatMap((r) => (r.slug === 'luxor-east' ? [LUXOR_BOTH, r] : [r]));
+
 const data = {
   cards,
-  regions: REGIONS.map((r) => ({ slug: r.slug, name: r.name })),
+  regions: regionList.map((r) => ({ slug: r.slug, name: r.name })),
+  blurbs: Object.fromEntries(regionList.map((r) => [r.slug, r.blurb])),
   criteria: CRITERIA.map((c) => ({ key: c.key, short: c.short })),
   verdicts: VERDICT_LABELS,
   startRegion,
 };
 const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sculpture'].includes(c.key));
+
+const SIX = CRITERIA.filter((c) => c.key !== 'access');
+const BLURB: Record<string, string> = {
+  scale: 'How big and impressive it feels the moment you arrive.',
+  preservation: 'How much still stands, and how crisp the carvings are.',
+  colour: 'Any original paint left, and how vivid it is.',
+  sculpture: 'Statues, colossi and chambers cut straight from the rock.',
+  uniqueness: 'What you’ll see here that you can’t see anywhere else.',
+  story: 'The human or dramatic hook that makes it matter.',
+};
+const VERDICT_RULES: Record<string, string> = {
+  unmissable: 'Reward 4.0 or more, or a perfect 5 for scale or uniqueness.',
+  'worth-it': 'Reward 3.0 to 3.9, and reasonably easy to reach.',
+  enthusiasts: 'Good reward but hard to reach, or one standout feature.',
+  'if-you-have-time': 'Lower reward for the effort.',
+};
+// Worked example for step 3, taken from a real card so it always matches the site.
+const exSite = sites.find((x) => x.id === 'wadi-es-sebua');
+const ex =
+  exSite && isScored(exSite.data.scores)
+    ? { title: exSite.data.title, scores: exSite.data.scores, reward: rewardScore(exSite.data.scores), verdict: verdictOf(exSite) }
+    : null;
+const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 ---
 
 <Layout tripPass wide title="Explore sites" description="Our honest verdict on every major site in Egypt, scored and filterable.">
@@ -32,8 +59,7 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     <span class="eyebrow">Explore</span>
     <h1>Find the sites worth your time</h1>
     <p class="lede">
-      Every site is scored on the same seven criteria, benchmarked against Karnak, Dendera, Abu Simbel and Nefertari.
-      Filter for what matters to you, then add sites to your plan.
+      Honest, first-hand verdicts on Egypt’s temples, tombs and pyramids. Three quick steps and you’ll know where to spend your days.
     </p>
     {
       Astro.locals.isOwner && (
@@ -44,25 +70,143 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     }
   </section>
 
-  <div class="explore">
-    <aside class="filters card" aria-label="Filters">
-      <fieldset>
-        <legend>Region</legend>
-        <div class="chips" data-filter="region">
-          <button type="button" class="chip" data-value="all" aria-pressed="true">All</button>
-          {
-            REGIONS.map((r) => (
-              <button type="button" class="chip" data-value={r.slug} aria-pressed="false">
-                {r.name}
-              </button>
-            ))
-          }
-        </div>
-      </fieldset>
+  <section class="how card" aria-label="How to use this page">
+    <div class="how-map">
+      <svg id="egypt-map" viewBox="0 0 360 462" role="group" aria-label="Map of Egypt with the regions colour-coded. Choose a region.">
+        <path class="m-land" d="M14 6 L272 18 L291 101 L274 180 L256 150 L240 112 L228 84 L222 92 L226 125 L238 165 L260 215 L272 230 L294 340 L308 391 L347 446 L14 446 Z" />
+        <path class="m-delta" d="M188 80 L152 26 L222 24 Z" />
+        <path class="m-nile" d="M188 80 C183 110 178 140 176 165 C178 190 186 205 190 215 C200 232 222 244 230 254 C232 268 228 280 228 285 C226 300 234 320 236 335 L235 350" />
+        <path class="m-lake" d="M235 352 C228 375 225 395 212 415 C205 425 195 435 182 446" />
+        <text class="m-sea" x="120" y="14">Mediterranean Sea</text>
+        <text class="m-sea" x="318" y="300" transform="rotate(62 318 300)">Red Sea</text>
 
-      <fieldset>
-        <legend>Verdict</legend>
-        <div class="stack" data-filter="verdict">
+        <g class="zone" data-zone="cairo" role="button" tabindex="0" aria-label="Cairo" style="--z:#b4553a">
+          <ellipse class="shape" cx="188" cy="80" rx="30" ry="22" />
+          <text x="150" y="84" text-anchor="end">Cairo</text>
+        </g>
+        <g class="zone" data-zone="fayoum" role="button" tabindex="0" aria-label="Fayoum" style="--z:#7a8b3c">
+          <ellipse class="shape" cx="160" cy="120" rx="20" ry="13" />
+          <text x="132" y="124" text-anchor="end">Fayoum</text>
+        </g>
+        <g class="zone" data-zone="nile-north" role="button" tabindex="0" aria-label="North of Luxor" style="--z:#7c4a7a">
+          <ellipse class="shape" cx="214" cy="245" rx="26" ry="12" />
+          <text x="180" y="249" text-anchor="end">North of Luxor</text>
+        </g>
+        <g class="zone" data-zone="luxor" role="button" tabindex="0" aria-label="Luxor, both banks" style="--z:#c6992e">
+          <ellipse class="shape" cx="228" cy="277" rx="20" ry="11" />
+          <text x="200" y="281" text-anchor="end">Luxor</text>
+        </g>
+        <g class="zone" data-zone="nile-south" role="button" tabindex="0" aria-label="South of Luxor" style="--z:#2f7f86">
+          <ellipse class="shape" cx="233" cy="318" rx="16" ry="20" />
+          <text x="208" y="322" text-anchor="end">South of Luxor</text>
+        </g>
+        <g class="zone" data-zone="aswan" role="button" tabindex="0" aria-label="Aswan" style="--z:#b5793b">
+          <circle class="shape" cx="236" cy="353" r="13" />
+          <text x="215" y="357" text-anchor="end">Aswan</text>
+        </g>
+        <g class="zone" data-zone="lake-nasser" role="button" tabindex="0" aria-label="Lake Nasser" style="--z:#1c3f5e">
+          <path class="shape line-shape" d="M231 372 C227 388 224 398 214 410" />
+          <text x="246" y="394">Lake Nasser</text>
+        </g>
+        <g class="zone" data-zone="abu-simbel" role="button" tabindex="0" aria-label="Abu Simbel" style="--z:#a8442f">
+          <circle class="shape" cx="197" cy="433" r="10" />
+          <text x="182" y="437" text-anchor="end">Abu Simbel</text>
+        </g>
+      </svg>
+      <p class="map-note" id="tp-region-note" aria-live="polite"></p>
+    </div>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="num" aria-hidden="true">1</span>
+        <div class="step-body">
+          <h2>Pick a region</h2>
+          <p>Tap a coloured area on the map, or choose from the list. The map runs north to south along the Nile, from Cairo to Abu Simbel.</p>
+          <label class="sel-wrap">
+            <span class="sr-only">Region</span>
+            <select id="tp-region" class="sel">
+              <option value="all">All of Egypt</option>
+              {regionList.map((r) => <option value={r.slug}>{r.name}</option>)}
+            </select>
+          </label>
+        </div>
+      </li>
+
+      <li class="step">
+        <span class="num" aria-hidden="true">2</span>
+        <div class="step-body">
+          <h2>Every site is scored from 1 to 5</h2>
+          <p>Six things decide how rewarding a site is. A 5 means as good as the best in Egypt, not just “we liked it”.</p>
+          <details class="more">
+            <summary>See the six criteria</summary>
+            <div class="more-body">
+              <ul class="crit">
+                {SIX.map((c) => (
+                  <li>
+                    <strong>{c.label}</strong>
+                    <span>{BLURB[c.key]}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="fine">
+                <strong>1</strong> barely registers · <strong>3</strong> solid and rewarding · <strong>5</strong> matches the
+                best in Egypt (Karnak, Abu Simbel, Nefertari). Separately we score <strong>Getting there</strong>, which
+                doesn’t change the reward but does shape the verdict.
+              </p>
+            </div>
+          </details>
+        </div>
+      </li>
+
+      <li class="step">
+        <span class="num" aria-hidden="true">3</span>
+        <div class="step-body">
+          <h2>The reward score gives you the verdict</h2>
+          <p>The six scores are averaged into one reward score. Add how easy it is to get there and you get a plain verdict.</p>
+          <details class="more">
+            <summary>See how it works</summary>
+            <div class="more-body">
+              {
+                ex && (
+                  <div class="ex">
+                    <p class="ex-title">Example: {ex.title}</p>
+                    <ul class="ex-scores">
+                      {REWARD_KEYS.map((k) => (
+                        <li>
+                          <span>{SIX.find((c) => c.key === k)?.short}</span>
+                          <b>{fmt(ex.scores[k])}</b>
+                        </li>
+                      ))}
+                    </ul>
+                    <p class="ex-sum">
+                      Average = <b class="rw-pill">{fmt(ex.reward)}</b> reward score, and it’s a hard trip to reach, so the verdict is{' '}
+                      <span class={`vp v-${ex.verdict}`}>{VERDICT_LABELS[ex.verdict as keyof typeof VERDICT_LABELS]}</span>
+                    </p>
+                  </div>
+                )
+              }
+              <ul class="vlist">
+                {
+                  Object.entries(VERDICT_LABELS).map(([key, label]) => (
+                    <li>
+                      <span class={`vp v-${key}`}>{label}</span>
+                      <span>{VERDICT_RULES[key]}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </details>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="explore" id="tp-results">
+    <div class="toolbar" aria-label="Filters">
+      <details class="dd" id="dd-verdict">
+        <summary>Verdict <span class="dd-count" id="verdict-count" hidden></span></summary>
+        <div class="dd-panel stack" data-filter="verdict">
           {
             Object.entries(VERDICT_LABELS).map(([key, label]) => (
               <button type="button" class="toggle" data-value={key} aria-pressed="false">
@@ -71,46 +215,50 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
             ))
           }
         </div>
-      </fieldset>
+      </details>
 
-      <fieldset>
-        <legend>Must have</legend>
-        <p class="hint">Minimum score on what you care about most.</p>
-        {
-          MUST_HAVE.map((c) => (
-            <div class="min-row">
-              <span class="min-label">{c.label}</span>
-              <div class="seg" data-filter="min" data-key={c.key}>
-                <button type="button" data-value="0" aria-pressed="true">Any</button>
-                <button type="button" data-value="3" aria-pressed="false">3+</button>
-                <button type="button" data-value="4" aria-pressed="false">4+</button>
+      <details class="dd" id="dd-fine">
+        <summary>Fine-tune</summary>
+        <div class="dd-panel">
+          <p class="hint">Minimum score on what you care about most.</p>
+          {
+            MUST_HAVE.map((c) => (
+              <div class="min-row">
+                <span class="min-label">{c.label}</span>
+                <div class="seg" data-filter="min" data-key={c.key}>
+                  <button type="button" data-value="0" aria-pressed="true">Any</button>
+                  <button type="button" data-value="3" aria-pressed="false">3+</button>
+                  <button type="button" data-value="4" aria-pressed="false">4+</button>
+                </div>
               </div>
+            ))
+          }
+          <div class="min-row">
+            <span class="min-label">Getting there</span>
+            <div class="seg" data-filter="access">
+              <button type="button" data-value="0" aria-pressed="true">Any</button>
+              <button type="button" data-value="4" aria-pressed="false">Easy (4+)</button>
             </div>
-          ))
-        }
-      </fieldset>
-
-      <fieldset>
-        <legend>Getting there</legend>
-        <div class="seg" data-filter="access">
-          <button type="button" data-value="0" aria-pressed="true">Any</button>
-          <button type="button" data-value="4" aria-pressed="false">Easy (4+)</button>
+          </div>
         </div>
-      </fieldset>
+      </details>
 
-      <button type="button" class="reset" id="tp-reset">Clear all filters</button>
-    </aside>
+      <label class="sortsel" id="tp-sort">
+        <span>Sort by</span>
+        <select id="tp-sort-sel" class="sel">
+          <option value="reward">Reward score</option>
+          <option value="colour">Colour</option>
+          <option value="access">Easiest to reach</option>
+        </select>
+      </label>
+
+      <button type="button" class="reset" id="tp-reset">Clear filters</button>
+    </div>
 
     <div class="results">
       <div class="results-bar">
         <p id="tp-count" aria-live="polite"></p>
         <p id="tp-order" class="order-note" hidden>In order along the lake, north to south</p>
-        <div class="sort" id="tp-sort" data-filter="sort">
-          <span>Sort by</span>
-          <button type="button" class="chip" data-value="reward" aria-pressed="true">Reward</button>
-          <button type="button" class="chip" data-value="colour" aria-pressed="false">Colour</button>
-          <button type="button" class="chip" data-value="access" aria-pressed="false">Easiest to reach</button>
-        </div>
       </div>
       <p id="tp-empty" class="card empty" hidden>
         No sites match all of those. Try lowering a minimum score or clearing a filter.
@@ -189,6 +337,7 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
   const regionName: Record<string, string> = Object.fromEntries(data.regions.map((r: any) => [r.slug, r.name]));
   const criteria: { key: string; short: string }[] = data.criteria;
   const verdicts: Record<string, string> = data.verdicts;
+  const blurbs: Record<string, string> = data.blurbs;
 
   const KEY = 'ebyg-plan';
   const readPlan = (): string[] => {
@@ -245,10 +394,14 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     </article>`;
   }
 
+  const inRegion = (c: Card) =>
+    state.region === 'all' ||
+    (state.region === 'luxor' ? c.region === 'luxor-east' || c.region === 'luxor-west' : c.region === state.region);
+
   function render() {
     const plan = readPlan();
     let list = cards.filter((c) => {
-      if (state.region !== 'all' && c.region !== state.region) return false;
+      if (!inRegion(c)) return false;
       if (state.verdicts.length && !state.verdicts.includes(c.verdict)) return false;
       for (const [k, min] of Object.entries(state.mins)) if (min && !(c.scores[k] >= min)) return false;
       if (state.access && !(c.scores.access >= state.access)) return false;
@@ -279,9 +432,53 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
         else p.removeAttribute('tabindex');
       });
     }
-    document.getElementById('tp-count')!.innerHTML = `<strong>${list.length}</strong> of ${cards.length} sites`;
+    const where = state.region === 'all' ? '' : ` in ${esc(regionName[state.region] ?? '')}`;
+    document.getElementById('tp-count')!.innerHTML = `<strong>${list.length}</strong> of ${cards.length} sites${where}`;
+    const vc = document.getElementById('verdict-count')!;
+    vc.hidden = state.verdicts.length === 0;
+    vc.textContent = String(state.verdicts.length);
+    syncRegion();
     document.getElementById('tp-empty')!.hidden = list.length > 0;
   }
+
+  const regionSel = document.getElementById('tp-region') as HTMLSelectElement;
+  const note = document.getElementById('tp-region-note')!;
+  function syncRegion() {
+    regionSel.value = state.region;
+    document.querySelectorAll<SVGElement>('.zone').forEach((z) => z.classList.toggle('sel', z.dataset.zone === state.region));
+    document.getElementById('egypt-map')!.classList.toggle('has-sel', state.region !== 'all');
+    if (state.region === 'all') {
+      note.textContent = 'Tap a coloured area to see its sites.';
+    } else {
+      note.innerHTML = `<strong>${esc(regionName[state.region] ?? '')}.</strong> ${esc(blurbs[state.region] ?? '')} <button type="button" class="link" id="tp-show-all">Show all of Egypt</button>`;
+      document.getElementById('tp-show-all')!.addEventListener('click', () => setRegion('all', false));
+    }
+  }
+  function setRegion(v: string, scroll: boolean) {
+    state.region = v;
+    render();
+    if (scroll && v !== 'all') document.getElementById('tp-results')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  regionSel.addEventListener('change', () => setRegion(regionSel.value, true));
+  document.querySelectorAll<SVGElement>('.zone').forEach((z) => {
+    const pick = () => setRegion(state.region === z.dataset.zone ? 'all' : z.dataset.zone!, state.region !== z.dataset.zone);
+    z.addEventListener('click', pick);
+    z.addEventListener('keydown', (e) => {
+      if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') {
+        e.preventDefault();
+        pick();
+      }
+    });
+  });
+  document.getElementById('tp-sort-sel')!.addEventListener('change', (e) => {
+    state.sort = (e.target as HTMLSelectElement).value;
+    render();
+  });
+  // Dropdown panels: only one open at a time, and they close on an outside click or Escape.
+  const dds = Array.from(document.querySelectorAll<HTMLDetailsElement>('details.dd'));
+  dds.forEach((d) => d.addEventListener('toggle', () => d.open && dds.forEach((o) => o !== d && (o.open = false))));
+  document.addEventListener('click', (e) => dds.forEach((d) => d.open && !d.contains(e.target as Node) && (d.open = false)));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && dds.forEach((d) => (d.open = false)));
 
   function setPressed(group: Element, pick: (b: HTMLButtonElement) => boolean) {
     group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(pick(b as HTMLButtonElement))));
@@ -293,8 +490,6 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
       const btn = (e.target as HTMLElement).closest('button');
       if (!btn) return;
       const v = btn.dataset.value!;
-      if (kind === 'region') state.region = v;
-      if (kind === 'sort') state.sort = v;
       if (kind === 'access') state.access = Number(v);
       if (kind === 'min') state.mins[(group as HTMLElement).dataset.key!] = Number(v);
       if (kind === 'verdict')
@@ -305,9 +500,6 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     });
   });
 
-  // Reflect a ?region= start value in the chips.
-  setPressed(document.querySelector('[data-filter="region"]')!, (b) => b.dataset.value === state.region);
-
   document.getElementById('tp-reset')!.addEventListener('click', () => {
     state.region = 'all';
     state.verdicts = [];
@@ -315,7 +507,6 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
     state.access = 0;
     document.querySelectorAll('[data-filter]').forEach((g) => {
       const kind = (g as HTMLElement).dataset.filter;
-      if (kind === 'sort') return;
       setPressed(g, (b) => (kind === 'verdict' ? false : b.dataset.value === 'all' || b.dataset.value === '0'));
     });
     render();
@@ -824,5 +1015,101 @@ const MUST_HAVE = CRITERIA.filter((c) => ['scale', 'preservation', 'colour', 'sc
   }
   .offer-wrap {
     margin-top: 56px;
+  }
+
+  /* ---- How it works band ---- */
+  .intro { margin-bottom: 18px; }
+  .how {
+    display: grid;
+    grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    margin-bottom: 26px;
+  }
+  .how-map { max-width: 360px; width: 100%; margin: 0 auto; }
+  #egypt-map { width: 100%; height: auto; display: block; }
+  .m-land { fill: #f3ecd8; stroke: var(--papyrus-dark); stroke-width: 1.5; }
+  .m-delta { fill: #cfd9b0; opacity: 0.7; }
+  .m-nile { fill: none; stroke: #7da0b8; stroke-width: 3; stroke-linecap: round; }
+  .m-lake { fill: none; stroke: #7da0b8; stroke-width: 9; stroke-linecap: round; opacity: 0.75; }
+  .m-sea { font-size: 10px; fill: var(--ink-soft); font-style: italic; opacity: 0.8; }
+  .zone { cursor: pointer; outline: none; }
+  .zone .shape { fill: var(--z); fill-opacity: 0.55; stroke: var(--z); stroke-width: 1.5; transition: fill-opacity 0.15s; }
+  .zone .line-shape { fill: none; stroke-width: 16; stroke-linecap: round; stroke-opacity: 0.6; }
+  .zone text { font-size: 13px; font-weight: 700; fill: var(--lapis-dark); font-family: 'Lato', sans-serif; paint-order: stroke; stroke: #f3ecd8; stroke-width: 3px; }
+  .zone:hover .shape, .zone:focus-visible .shape { fill-opacity: 0.85; }
+  .zone:focus-visible .shape { stroke: var(--lapis-dark); stroke-width: 2.5; }
+  .zone:hover .line-shape, .zone:focus-visible .line-shape { stroke-opacity: 0.9; }
+  .zone.sel .shape { fill-opacity: 0.95; stroke: var(--lapis-dark); stroke-width: 2.5; }
+  .zone.sel .line-shape { stroke-opacity: 1; stroke: var(--z); }
+  .has-sel .zone:not(.sel) { opacity: 0.4; }
+  .has-sel .zone:not(.sel):hover { opacity: 0.8; }
+  .how-map .map-note { font-size: 0.86rem; color: var(--ink-soft); margin: 8px 0 0 !important; min-height: 2.6em; text-align: center; }
+  .link { background: none; border: 0; padding: 0; color: var(--lapis); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .num {
+    flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--lapis); color: #fff;
+    display: grid; place-items: center; font-family: 'Cinzel', serif; font-weight: 700; margin-top: 2px;
+  }
+  .step-body { min-width: 0; flex: 1; }
+  .step h2 { margin: 0 0 4px; font-size: 1.12rem; }
+  .step p { margin: 0 0 8px; font-size: 0.95rem; }
+  .sel {
+    font-family: 'Lato', sans-serif; font-size: 0.95rem; min-height: 42px; padding: 6px 34px 6px 12px;
+    border: 1px solid var(--papyrus-dark); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; max-width: 100%;
+  }
+  .sel-wrap { display: block; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  details.more { border-top: 1px solid var(--papyrus-dark); padding-top: 6px; }
+  details.more > summary, details.dd > summary {
+    cursor: pointer; font-weight: 700; color: var(--lapis); font-size: 0.92rem; list-style: none; min-height: 34px; display: flex; align-items: center; gap: 6px;
+  }
+  details.more > summary::-webkit-details-marker, details.dd > summary::-webkit-details-marker { display: none; }
+  details.more > summary::after, details.dd > summary::after { content: '▾'; font-size: 0.8rem; transition: transform 0.15s; }
+  details[open].more > summary::after, details[open].dd > summary::after { transform: rotate(180deg); }
+  .more-body { padding: 6px 0 4px; }
+  .crit { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+  .crit li { background: var(--papyrus); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; }
+  .crit strong { color: var(--lapis); font-size: 0.9rem; }
+  .fine { font-size: 0.84rem !important; color: var(--ink-soft); margin: 0 !important; }
+  .ex { background: var(--papyrus); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  .ex-title { font-weight: 700; color: var(--lapis); margin: 0 0 6px !important; font-size: 0.9rem !important; }
+  .ex-scores { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ex-scores li { background: #fff; border-radius: 6px; padding: 3px 8px; font-size: 0.8rem; display: flex; gap: 6px; }
+  .ex-sum { margin: 0 !important; font-size: 0.88rem !important; }
+  .rw-pill { background: var(--gold); color: var(--lapis-dark); padding: 1px 8px; border-radius: 999px; }
+  .vlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .vlist li { display: flex; gap: 10px; align-items: baseline; font-size: 0.86rem; }
+  .vlist .vp { flex: 0 0 120px; text-align: center; }
+  .vp { font-weight: 700; font-size: 0.74rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; display: inline-block; }
+  .vp.v-unmissable { background: var(--gold); color: var(--lapis-dark); }
+  .vp.v-worth-it { background: var(--lapis); color: var(--papyrus); }
+  .vp.v-enthusiasts { background: #fff; color: var(--lapis); border: 1px solid var(--lapis); }
+  .vp.v-if-you-have-time { background: #fff; color: var(--ink-soft); border: 1px solid var(--ink-soft); }
+
+  /* ---- Filter toolbar ---- */
+  .explore { display: block; scroll-margin-top: 90px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  details.dd { position: relative; }
+  details.dd > summary {
+    min-height: 42px; padding: 6px 14px; border: 1px solid var(--papyrus-dark); border-radius: 999px; background: #fff;
+  }
+  details[open].dd > summary { border-color: var(--lapis); }
+  .dd-count { background: var(--lapis); color: #fff; border-radius: 999px; font-size: 0.72rem; padding: 0 7px; }
+  .dd-panel {
+    position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; width: min(300px, 86vw);
+    background: #fff; border: 1px solid var(--papyrus-dark); border-radius: 10px; padding: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  }
+  .dd-panel.stack { display: flex; flex-direction: column; gap: 6px; }
+  .sortsel { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--ink-soft); margin-left: auto; }
+  .sortsel[hidden] { display: none; }
+  .toolbar .reset { min-height: 42px; padding: 0 14px; }
+  @media (max-width: 640px) {
+    .how { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .how-map { max-width: 300px; }
+    .sortsel { margin-left: 0; }
   }
 </style>
