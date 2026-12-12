@@ -2,7 +2,7 @@
 title: "New Kalabsha"
 region: lake-nasser
 verdict: ""            # leave blank: worked out from the scores (override only if you must)
-scores: { scale: 1.9, preservation: 2, colour: 1.2, sculpture: 2, uniqueness: 2.1, story: 2.6 }   # averages of the five scored monuments; access still to add. Original note: one set of scores for the whole stop, e.g. { scale: 4, preservation: 4, colour: 1, sculpture: 2, uniqueness: 3, story: 3, access: 3 }
+scores: { scale: 1.9, preservation: 2, colour: 1.2, sculpture: 2, uniqueness: 2.1, story: 2.6, access: 1.5 }   # first six are averages of the five scored monuments. Original note: one set of scores for the whole stop, e.g. { scale: 4, preservation: 4, colour: 1, sculpture: 2, uniqueness: 3, story: 3, access: 3 }
 free: false
 draft: true            # set to false when the card is ready to publish
 lastVisited: ""        # e.g. "2026-10"
