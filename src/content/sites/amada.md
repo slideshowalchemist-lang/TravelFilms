@@ -17,19 +17,19 @@ videos:
 # Reasons: once scored, add a reasons: block (see new-kalabsha.md) to fill the "Why these scores?" panel.
 monuments:
   - name: "Temple of Amada"
-    # image: "/trip-pass/monuments/amada-temple.jpg"
+    image: "/trip-pass/monuments/amada-temple.jpg"
     scores: {}
     dontMiss: "The painted reliefs inside, some of the finest and most colourful of the 18th Dynasty."
     lookFor: "The stela on the sanctuary's back wall recording Amenhotep II's campaign in Asia."
     goodToKnow: "Plain and weathered outside. Too fragile to cut into blocks, so it was moved whole on rails, 2.5 km away and over 60 m higher."
   - name: "Temple of Derr"
-    # image: "/trip-pass/monuments/derr-temple.jpg"
+    image: "/trip-pass/monuments/derr-temple.jpg"
     scores: {}
     dontMiss: "Scenes from Ramesses II's Nubian campaign, some still showing their colour."
     lookFor: "A plan modelled on the Great Temple of Abu Simbel, minus the giant seated statues out front."
     goodToKnow: "Cut into the rock, and the only temple Ramesses built on the east bank of the Nile in Nubia."
   - name: "Tomb of Pennut"
-    # image: "/trip-pass/monuments/pennut-tomb.jpg"
+    image: "/trip-pass/monuments/pennut-tomb.jpg"
     scores: {}
     dontMiss: "The wall paintings of Pennut's life."
     lookFor: "Pennut himself, deputy of Lower Nubia under Ramesses VI, in the painted scenes."
