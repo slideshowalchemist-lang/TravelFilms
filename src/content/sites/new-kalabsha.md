@@ -15,18 +15,18 @@ videos:
 monuments:
   - name: "Temple of Kalabsha"
     image: "/trip-pass/monuments/kalabsha-temple.jpg"
-    scores: { scale: 3, preservation: 3.5, colour: 1, sculpture: 1.5, uniqueness: 2.5, story: 3.5 }
+    scores: { scale: 2.5, preservation: 2.5, colour: 1, sculpture: 1.5, uniqueness: 2.5, story: 3.5 }
     dontMiss: "Standing columns in the hypostyle hall, then the golden-lit sanctuary at the very back."
     lookFor: "Mandulis, the Nubian sun god in a tall feathered crown, with Augustus dressed as pharaoh making offerings."
     goodToKnow: "No colour left, and it feels like a smaller Edfu. Moved block by block to save it from the lake."
     # DRAFT reasons for Rick to check and edit: each says what we saw and how it compares with the benchmark
     reasons:
-      scale: "The largest free-standing temple in Egyptian Nubia, with a full pylon, court, hypostyle hall and sanctuary. Big for Nubia, but a fraction of Karnak's hypostyle hall or the Abu Simbel façade."
-      preservation: "Pylon, walls and roofed inner rooms all stand, and the carved reliefs are crisp. Some decoration was never finished, so it falls short of near-complete temples like Dendera or Medinet Habu."
-      colour: "Almost no original paint survives. Nothing like the full colour of Nefertari's tomb or Sennefer's."
-      sculpture: "Flat wall reliefs only: no colossal statues or rock-cut chambers like Abu Simbel or Meresankh III."
-      uniqueness: "Unusual as a Roman-era temple to a Nubian god, Mandulis, but its layout closely follows Ptolemaic temples such as Edfu."
-      story: "Built under Augustus for Mandulis, then taken apart into about 13,000 blocks and moved some 50 km in 1961–63 to save it from Lake Nasser."
+      scale: "The largest free-standing temple in Egyptian Nubia, with a pylon, court, hypostyle hall and sanctuary. Impressive for Nubia, but modest set against the benchmark, the Khufu Pyramid at Giza."
+      preservation: "Lots of hieroglyphs and carvings on the walls, and they are in pretty good condition. Some of the decoration was never finished, so it sits below the benchmark, the Tomb of Nefertari."
+      colour: "Pretty much no colour here. The benchmark is the Temple of Khnum at Esna."
+      sculpture: "Mainly a hypostyle hall, with some nice, well-preserved columns. There are no colossal statues or rock-cut chambers like the benchmark, the Temple of Ramesses II at Abu Simbel."
+      uniqueness: "Unusual as a Roman-era temple to a Nubian sun god, Mandulis, though its plan follows the usual Ptolemaic temple layout. The benchmark is Medinet Habu."
+      story: "Built under Augustus for the Nubian sun god Mandulis, and never finished. Its walls carry a Roman governor's AD 250 ban on pigs in the temple and a 5th-century king's boast of beating the Blemmyes, and it later served as a church. In the 1960s it was taken apart into about 13,000 blocks and rebuilt here to save it from Lake Nasser."
   # DRAFT rows below: lines condensed from background reading, check and edit in your own words.
   # Add each image to public/trip-pass/monuments/ and uncomment its image: line; scores and reasons once agreed.
   - name: "Beit el-Wali"
