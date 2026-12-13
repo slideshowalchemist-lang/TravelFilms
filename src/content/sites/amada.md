@@ -46,8 +46,15 @@ monuments:
       story: "The only temple Ramesses II built on the east bank of the Nile in Nubia, a smaller cousin of Abu Simbel, built by his viceroy Setau. It was taken apart and rebuilt in 1964. The benchmark is Karnak Temple."
   - name: "Tomb of Pennut"
     image: "/trip-pass/monuments/pennut-tomb.jpg"
-    scores: {}
+    scores: { scale: 1, preservation: 1, colour: 1.5, sculpture: 1, uniqueness: 1 }
     dontMiss: "The wall paintings of Pennut's life."
     lookFor: "Pennut himself, deputy of Lower Nubia under Ramesses VI, in the painted scenes."
     goodToKnow: "Tiny, and only a few metres from the landing. Moved here from Aniba, about 40 km south."
+    # DRAFT reasons for Rick to check and edit; story still to agree
+    reasons:
+      scale: "Very, very small: pretty much one room. The benchmark is the Khufu Pyramid at Giza."
+      preservation: "There are some carvings on the wall, but not much remains. The benchmark is the Tomb of Nefertari."
+      colour: "A little bit of colour, but not much. The benchmark is the Temple of Khnum at Esna."
+      sculpture: "A small cut-out shelf on the back wall, where statues would once have stood. The benchmark is the Temple of Ramesses II at Abu Simbel."
+      uniqueness: "Not that unique. The benchmark is Medinet Habu."
 ---
