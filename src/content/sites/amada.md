@@ -18,7 +18,7 @@ videos:
 monuments:
   - name: "Temple of Amada"
     image: "/trip-pass/monuments/amada-temple.jpg"
-    scores: { scale: 2, preservation: 2.5, colour: 2, sculpture: 2.5, uniqueness: 1.5, story: 3.5 }
+    scores: { scale: 2, preservation: 3, colour: 2.5, sculpture: 2.5, uniqueness: 2, story: 3.5 }
     dontMiss: "The painted reliefs inside, some of the finest and most colourful of the 18th Dynasty."
     lookFor: "The stela on the sanctuary's back wall recording Amenhotep II's campaign in Asia."
     goodToKnow: "Plain and weathered outside. Too fragile to cut into blocks, so it was moved whole on rails, 2.5 km away and over 60 m higher."
@@ -28,7 +28,7 @@ monuments:
       preservation: "Good colours, good cartouches and carvings on the walls, still in reasonably good condition. The benchmark is the Tomb of Nefertari."
       colour: "Some nice reds, greens and browns in the reliefs. The benchmark is the Temple of Khnum at Esna."
       sculpture: "No statues to speak of, but some nice columns carrying really nice hieroglyphs. The benchmark is the Temple of Ramesses II at Abu Simbel."
-      uniqueness: "Mostly not unique, apart from a small room at the back with a hole in the roof that lets light in. Good for photos and video. The benchmark is Medinet Habu."
+      uniqueness: "Not that unique overall, but one standout: a small room at the back with a hole in the roof that lets light in. Good for photos and video. The benchmark is Medinet Habu."
       story: "The oldest Egyptian temple in Nubia, built by three kings of the 18th Dynasty. Its walls record campaigns in Palestine and against Libya, and its reliefs survived because the temple was plastered over when it became a church. The benchmark is Karnak Temple."
   - name: "Temple of Derr"
     image: "/trip-pass/monuments/derr-temple.jpg"
