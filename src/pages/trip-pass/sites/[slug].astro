@@ -4,7 +4,6 @@ export const prerender = false;
 
 import { getEntry, render } from 'astro:content';
 import Layout from '~/layouts/TripPassLayout.astro';
-import Verdict from '~/components/trip-pass/Verdict.astro';
 import Videos from '~/components/trip-pass/Videos.astro';
 import MonumentRows from '~/components/trip-pass/MonumentRows.astro';
 import ScoringGuide from '~/components/trip-pass/ScoringGuide.astro';
@@ -58,7 +57,6 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
     <div>
       <h1>{d.title}</h1>
       <div class="facts">
-        <Verdict verdict={verdict} large />
         {d.lastVisited && <span>Last visited {d.lastVisited}</span>}
         {d.free && <span class="free">Free sample</span>}
         {d.draft && <span class="draft">Draft</span>}
