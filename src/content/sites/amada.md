@@ -3,7 +3,7 @@ title: "Amada"
 region: lake-nasser
 thumbnail: "/trip-pass/thumbs/amada.jpg"
 verdict: ""            # leave blank: worked out from the scores (override only if you must)
-scores: {}              # one set of scores for the whole stop, e.g. { scale: 4, preservation: 4, colour: 1, sculpture: 2, uniqueness: 3, story: 3, access: 3 }
+scores: { scale: 1.5, preservation: 2.5, colour: 2.5, sculpture: 2, uniqueness: 1.5, story: 3, access: 1 }   # other scores are the averages of the three scored monuments, rounded to the nearest half point. Original note: one set of scores for the whole stop, e.g. { scale: 4, preservation: 4, colour: 1, sculpture: 2, uniqueness: 3, story: 3, access: 3 }
 free: false
 draft: true            # set to false when the card is ready to publish
 lastVisited: ""        # e.g. "2026-10"
