@@ -18,10 +18,17 @@ videos:
 monuments:
   - name: "Temple of Amada"
     image: "/trip-pass/monuments/amada-temple.jpg"
-    scores: {}
+    scores: { scale: 2, preservation: 2.5, colour: 2, sculpture: 2.5, uniqueness: 1.5 }
     dontMiss: "The painted reliefs inside, some of the finest and most colourful of the 18th Dynasty."
     lookFor: "The stela on the sanctuary's back wall recording Amenhotep II's campaign in Asia."
     goodToKnow: "Plain and weathered outside. Too fragile to cut into blocks, so it was moved whole on rails, 2.5 km away and over 60 m higher."
+    # DRAFT reasons for Rick to check and edit; story still to agree
+    reasons:
+      scale: "A small temple. Modest next to the benchmark, the Khufu Pyramid at Giza."
+      preservation: "Good colours, good cartouches and carvings on the walls, still in reasonably good condition. The benchmark is the Tomb of Nefertari."
+      colour: "Some nice reds, greens and browns in the reliefs. The benchmark is the Temple of Khnum at Esna."
+      sculpture: "No statues to speak of, but some nice columns carrying really nice hieroglyphs. The benchmark is the Temple of Ramesses II at Abu Simbel."
+      uniqueness: "Mostly not unique, apart from a small room at the back with a hole in the roof that lets light in. Good for photos and video. The benchmark is Medinet Habu."
   - name: "Temple of Derr"
     image: "/trip-pass/monuments/derr-temple.jpg"
     scores: {}
