@@ -136,10 +136,10 @@ const data = {
                 <text x="197" y="46" class="m-label" text-anchor="end">Cairo</text>
               </g>
               <g class="m-dim">
-                <path d="M304 40 V306 M298 40 H310 M298 306 H310" />
-                <text x="326" y="173" text-anchor="middle" transform="rotate(-90 326 173)">about 880 km</text>
-                <path d="M304 316 V816 M298 316 H310 M298 816 H310" />
-                <text x="326" y="566" text-anchor="middle" transform="rotate(-90 326 566)">about 280 km</text>
+                <path d="M298 40 V306 M292 40 H304 M292 306 H304" />
+                <text x="324" y="173" text-anchor="middle" transform="rotate(-90 324 173)">about 880 km</text>
+                <path d="M298 316 V816 M292 316 H304 M292 816 H304" />
+                <text x="324" y="566" text-anchor="middle" transform="rotate(-90 324 566)">about 280 km</text>
               </g>
               <g transform="translate(0 260)">
               <path class="m-lake" d="M200 18 C199 25 199 40 196 60 C193 80 184 112 182 140 C180 168 187 202 186 230 C185 258 176 280 176 310 C176 340 184 378 186 410 C188 442 185 475 186 500 C187 525 192 545 194 560 C196 575 199 583 200 588 L220 588 C222 583 226 575 230 560 C234 545 237 525 242 500 C247 475 256 442 258 410 C260 378 256 340 256 310 C256 280 260 258 258 230 C256 202 245 168 242 140 C239 112 242 80 240 60 C238 40 230 25 228 18 Z" />
@@ -171,10 +171,10 @@ const data = {
             </svg>
           </div>
           <p class="map-key">
-            <span class="k-dot k-site"></span> Sites you can open
-            <span class="k-dot k-ref"></span> For reference · Distances are approximate, by road
+            <span class="k-item"><span class="k-dot k-site"></span>Sites you can open</span>
+            <span class="k-item"><span class="k-dot k-ref"></span>For reference</span>
           </p>
-          <p class="map-note">Click a site to open it. Schematic only, not to scale.</p>
+          <p class="map-note">Click a site to open it. Distances are approximate. Schematic only, not to scale.</p>
         </aside>
       </div>
     </div>
@@ -826,7 +826,7 @@ const data = {
     stroke-width: 1.5;
   }
   .m-dim text {
-    font: 700 14px 'Lato', sans-serif;
+    font: 700 21px 'Lato', sans-serif;
     fill: var(--ink-soft);
   }
   .m-label {
@@ -879,6 +879,11 @@ const data = {
     align-items: center;
     margin: 10px 0 0 !important;
     font-size: 0.82rem;
+  }
+  .k-item {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
   }
   .k-dot {
     display: inline-block;
