@@ -83,13 +83,13 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
             )
           }
           {d.videos.length === 0 && !d.thumbnail && <p class="no-footage">Our footage of this site is coming.</p>}
-        </div>
-
-        <div class="ov-text">
           <div class="what">
             <h2>What is it?</h2>
             {d.summary ? <p>{d.summary}</p> : <p class="todo">Summary still to write.</p>}
           </div>
+        </div>
+
+        <div class="ov-text">
           {
             unlocked && (
               <>

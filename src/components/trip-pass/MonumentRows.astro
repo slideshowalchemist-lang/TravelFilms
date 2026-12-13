@@ -57,7 +57,7 @@ const LINES = [
                 <span class="m-name">{m.name}</span>
                 {r !== null && (
                   <span class="m-score">
-                    <span class="m-score-label">Overall</span>
+                    <span class="m-score-label"><span class="long">Average rating for this monument</span><span class="short">Avg rating</span></span>
                     <b>{r}</b>
                   </span>
                 )}
@@ -238,6 +238,16 @@ const LINES = [
     align-items: stretch;
     gap: 6px;
     font-size: 0.78rem;
+  }
+  .m-score-label .short { display: none; }
+  @media (max-width: 640px) {
+    .m-toggle { flex-wrap: wrap; }
+    .m-name { flex: 1 1 100%; }
+    .m-score { margin-right: auto; }
+  }
+  @media (max-width: 640px) {
+    .m-score-label .long { display: none; }
+    .m-score-label .short { display: inline; white-space: nowrap; }
   }
   .m-score-label {
     display: flex;
