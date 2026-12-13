@@ -32,10 +32,16 @@ monuments:
       story: "The oldest Egyptian temple in Nubia, built by three kings of the 18th Dynasty. Its walls record campaigns in Palestine and against Libya, and its reliefs survived because the temple was plastered over when it became a church. The benchmark is Karnak Temple."
   - name: "Temple of Derr"
     image: "/trip-pass/monuments/derr-temple.jpg"
-    scores: {}
+    scores: { scale: 2, preservation: 3, colour: 3, sculpture: 2.5 }
     dontMiss: "Scenes from Ramesses II's Nubian campaign, some still showing their colour."
     lookFor: "A plan modelled on the Great Temple of Abu Simbel, minus the giant seated statues out front."
     goodToKnow: "Cut into the rock, and the only temple Ramesses built on the east bank of the Nile in Nubia."
+    # DRAFT reasons for Rick to check and edit; uniqueness and story still to agree
+    reasons:
+      scale: "Modest from the outside. The benchmark is the Khufu Pyramid at Giza."
+      preservation: "It was relocated stone by stone and does not look like much from outside, but inside the carvings on the pillars and walls are outstanding. The benchmark is the Tomb of Nefertari."
+      colour: "Lots of reds, browns and yellows, with some blues. The benchmark is the Temple of Khnum at Esna."
+      sculpture: "No rock-cut features as such, but a hall of large square pillars covered in engravings in pretty good condition, like a much smaller version of Abu Simbel. The benchmark is the Temple of Ramesses II at Abu Simbel."
   - name: "Tomb of Pennut"
     image: "/trip-pass/monuments/pennut-tomb.jpg"
     scores: {}
