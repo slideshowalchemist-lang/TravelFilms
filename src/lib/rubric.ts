@@ -25,6 +25,14 @@ export const VERDICT_LABELS = {
 } as const;
 export type VerdictKey = keyof typeof VERDICT_LABELS;
 
+/** Getting there, in plain words (5 is easiest). */
+export function accessWord(n: number): string {
+  if (n <= 1.5) return 'Difficult';
+  if (n <= 2.5) return 'Takes some effort';
+  if (n <= 3.5) return 'Fairly easy';
+  return 'Easy';
+}
+
 /** What each recommendation means, in plain words. */
 export const VERDICT_MEANINGS: Record<VerdictKey, string> = {
   unmissable: 'Go out of your way for this.',

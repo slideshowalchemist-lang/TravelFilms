@@ -186,6 +186,9 @@ const data = {
     verdict: string;
     scores: Record<string, number>;
     reward: number | null;
+    summary: string;
+    access: number | null;
+    accessWord: string;
     timeNeeded: string;
     gettingThere: string;
     thumb: string | null;
@@ -225,7 +228,14 @@ const data = {
     const thumb = c.thumb
       ? `<img src="${esc(c.thumb)}" alt="" loading="lazy" />`
       : `<span class="no-footage">Footage coming</span>`;
-    const reward = c.reward !== null ? `<span class="rw" title="Average rating">${c.reward}</span>` : '';
+    const facts =
+      c.reward !== null && c.access !== null
+        ? `<dl class="facts">
+            <div><dt>Average rating for this site</dt><dd><b>${c.reward}</b> / 5</dd></div>
+            <div><dt>Getting there</dt><dd><b>${esc(c.accessWord)}</b> · ${c.access} / 5</dd></div>
+            <div><dt>Our recommendation</dt><dd>${verdict}</dd></div>
+          </dl>`
+        : `<p class="unscored">Not scored yet</p>`;
     return `<article class="site card" id="card-${esc(c.id)}" data-card="${esc(c.id)}">
       <a class="thumb" href="/trip-pass/sites/${esc(c.id)}" tabindex="-1" aria-hidden="true">${thumb}</a>
       <div class="body">
@@ -234,8 +244,9 @@ const data = {
             <span class="eyebrow">${esc(regionName[c.region] ?? '')}${c.group ? ' · ' + esc(c.group) : ''}</span>
             <h3><a href="/trip-pass/sites/${esc(c.id)}">${esc(c.title)}</a></h3>
           </div>
-          <div class="tags">${verdict}${reward}</div>
         </div>
+        ${c.summary ? `<p class="blurb">${esc(c.summary)}</p>` : ''}
+        ${facts}
         <div class="actions">
           <a class="btn-outline" href="/trip-pass/sites/${esc(c.id)}">View site</a>
           <button type="button" class="${inPlan ? 'btn-added' : 'btn-add'}" data-plan="${esc(c.id)}" aria-pressed="${inPlan}">
@@ -623,11 +634,38 @@ const data = {
     font-style: italic;
     white-space: nowrap;
   }
-  .grid :global(.tags) {
+  .grid :global(.blurb) {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .grid :global(.facts) {
+    margin: 0;
     display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--papyrus-dark);
+  }
+  .grid :global(.facts > div) {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--papyrus-dark);
+    font-size: 0.85rem;
+  }
+  .grid :global(.facts dt) {
+    color: var(--ink-soft);
+  }
+  .grid :global(.facts dd) {
+    margin: 0;
+    font-weight: 700;
+    color: var(--lapis);
+    text-align: right;
   }
   .grid :global(.rw) {
     min-width: 40px;

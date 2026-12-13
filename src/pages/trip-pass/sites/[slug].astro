@@ -9,7 +9,7 @@ import MonumentRows from '~/components/trip-pass/MonumentRows.astro';
 import ScoringGuide from '~/components/trip-pass/ScoringGuide.astro';
 import { regionBySlug } from '~/data/regions';
 import { getSites, isVisible, verdictOf } from '~/lib/sites';
-import { CRITERIA, isScored, rewardScore, verdictReason } from '~/lib/rubric';
+import { CRITERIA, accessWord, isScored, rewardScore, verdictReason } from '~/lib/rubric';
 import Recommendation from '~/components/trip-pass/Recommendation.astro';
 
 const site = await getEntry('sites', Astro.params.slug!);
@@ -105,7 +105,7 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
                     </div>
                     <div class="score-right">
                       <span class="score-access">
-                        Getting there <b>{full.access} / 5</b>
+                        Getting there <b>{accessWord(full.access)} · {full.access} / 5</b>
                       </span>
                       <button type="button" class="how-btn" data-open-scores>
                         See how this is calculated

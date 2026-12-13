@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { isScored, rewardScore, verdictFromScores, type VerdictKey } from '~/lib/rubric';
+import { accessWord, isScored, rewardScore, verdictFromScores, type VerdictKey } from '~/lib/rubric';
 
 export type Site = CollectionEntry<'sites'>;
 
@@ -60,6 +60,9 @@ export function cardData(site: Site) {
     verdict: verdictOf(site),
     scores: d.scores,
     reward: scored ? rewardScore(d.scores as Required<typeof d.scores>) : null,
+    summary: d.summary ?? '',
+    access: scored ? (d.scores as Required<typeof d.scores>).access : null,
+    accessWord: scored ? accessWord((d.scores as Required<typeof d.scores>).access) : '',
     timeNeeded: d.timeNeeded ?? '',
     gettingThere: d.gettingThere ?? '',
     tip: d.tip ?? '',
