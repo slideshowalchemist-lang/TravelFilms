@@ -86,13 +86,13 @@ const example =
 
   <div class="panel" id="p-average" hidden>
     <p class="lead">
-      Add up the six ratings and divide by six. <strong>Getting there</strong> is rated separately. It isn’t part of the
+      Add up the ratings for the six criteria and divide by six. <strong>Getting there</strong> is rated separately. It isn’t part of the
       average, but it does shape our recommendation.
     </p>
     {
       example && (
         <p class="eg">
-          For {title}: ({example.sum}) ÷ 6 = <b class="pill">{example.avg}</b>
+          For {title}: ({example.sum}) ÷ 6 criteria = <b class="pill">{example.avg}</b>
         </p>
       )
     }
