@@ -1,5 +1,5 @@
 ---
-title: "Wadi es-Sebua"
+title: "New Wadi es-Sebua"
 region: lake-nasser
 verdict: ""            # leave blank: worked out from the scores (override only if you must)
 scores: { scale: 1.5, preservation: 3, colour: 2, sculpture: 3.5, uniqueness: 4.5, story: 3, access: 1 }

@@ -1,5 +1,5 @@
 ---
-title: "Amada"
+title: "New Amada"
 region: lake-nasser
 thumbnail: "/trip-pass/thumbs/amada.jpg"
 verdict: ""            # leave blank: worked out from the scores (override only if you must)
