@@ -24,12 +24,12 @@ monuments:
     goodToKnow: "Plain and weathered outside. Too fragile to cut into blocks, so it was moved whole on rails, 2.5 km away and over 60 m higher."
     # DRAFT reasons for Rick to check and edit; check the story line
     reasons:
-      scale: "A small temple. Modest next to the benchmark, the Khufu Pyramid at Giza."
-      preservation: "Good colours, good cartouches and carvings on the walls, still in reasonably good condition. The benchmark is the Tomb of Nefertari."
-      colour: "Some nice reds, greens and browns in the reliefs. The benchmark is the Temple of Khnum at Esna."
-      sculpture: "No statues to speak of, but some nice columns carrying really nice hieroglyphs. The benchmark is the Temple of Ramesses II at Abu Simbel."
-      uniqueness: "Not that unique overall, but one standout: a small room at the back with a hole in the roof that lets light in. Good for photos and video. The benchmark is Medinet Habu."
-      story: "The oldest Egyptian temple in Nubia, built by three kings of the 18th Dynasty. Its walls record campaigns in Palestine and against Libya, and its reliefs survived because the temple was plastered over when it became a church. The benchmark is Karnak Temple."
+      scale: "A small temple."
+      preservation: "Good colours, good cartouches and carvings on the walls, still in reasonably good condition."
+      colour: "Some nice reds, greens and browns in the reliefs."
+      sculpture: "No statues to speak of, but some nice columns carrying really nice hieroglyphs."
+      uniqueness: "Not that unique overall, but one standout: a small room at the back with a hole in the roof that lets light in. Good for photos and video."
+      story: "The oldest Egyptian temple in Nubia, built by three kings of the 18th Dynasty. Its walls record campaigns in Palestine and against Libya, and its reliefs survived because the temple was plastered over when it became a church."
   - name: "Temple of Derr"
     image: "/trip-pass/monuments/derr-temple.jpg"
     scores: { scale: 2, preservation: 3, colour: 3, sculpture: 2.5, uniqueness: 2, story: 3 }
@@ -38,12 +38,12 @@ monuments:
     goodToKnow: "Cut into the rock, and the only temple Ramesses built on the east bank of the Nile in Nubia."
     # DRAFT reasons for Rick to check and edit; check the story line
     reasons:
-      scale: "Modest from the outside. The benchmark is the Khufu Pyramid at Giza."
-      preservation: "It was relocated stone by stone and does not look like much from outside, but inside the carvings on the pillars and walls are outstanding. The benchmark is the Tomb of Nefertari."
-      colour: "Lots of reds, browns and yellows, with some blues. The benchmark is the Temple of Khnum at Esna."
-      sculpture: "No rock-cut features as such, but a hall of large square pillars covered in engravings in pretty good condition, like a much smaller version of Abu Simbel. The benchmark is the Temple of Ramesses II at Abu Simbel."
-      uniqueness: "The Tree of Life stands out. We have seen it at other temples, but it looks good here. The benchmark is Medinet Habu."
-      story: "The only temple Ramesses II built on the east bank of the Nile in Nubia, a smaller cousin of Abu Simbel, built by his viceroy Setau. It was taken apart and rebuilt in 1964. The benchmark is Karnak Temple."
+      scale: "Modest from the outside."
+      preservation: "It was relocated stone by stone and does not look like much from outside, but inside the carvings on the pillars and walls are outstanding."
+      colour: "Lots of reds, browns and yellows, with some blues."
+      sculpture: "No rock-cut features as such, but a hall of large square pillars covered in engravings in pretty good condition, like a much smaller version of Abu Simbel."
+      uniqueness: "The Tree of Life stands out. We have seen it at other temples, but it looks good here."
+      story: "The only temple Ramesses II built on the east bank of the Nile in Nubia, a smaller cousin of Abu Simbel, built by his viceroy Setau. It was taken apart and rebuilt in 1964."
   - name: "Tomb of Pennut"
     image: "/trip-pass/monuments/pennut-tomb.jpg"
     scores: { scale: 1, preservation: 1, colour: 1.5, sculpture: 1, uniqueness: 1, story: 2.5 }
@@ -52,10 +52,10 @@ monuments:
     goodToKnow: "Tiny, and only a few metres from the landing. Moved here from Aniba, about 25 km away."
     # DRAFT reasons for Rick to check and edit; check the story line
     reasons:
-      scale: "Very, very small: pretty much one room. The benchmark is the Khufu Pyramid at Giza."
-      preservation: "There are some carvings on the wall, but not much remains. The benchmark is the Tomb of Nefertari."
-      colour: "A little bit of colour, but not much. The benchmark is the Temple of Khnum at Esna."
-      sculpture: "A small cut-out shelf on the back wall, where statues would once have stood. The benchmark is the Temple of Ramesses II at Abu Simbel."
-      uniqueness: "Not that unique. The benchmark is Medinet Habu."
+      scale: "Very, very small: pretty much one room."
+      preservation: "There are some carvings on the wall, but not much remains."
+      colour: "A little bit of colour, but not much."
+      sculpture: "A small cut-out shelf on the back wall, where statues would once have stood."
+      uniqueness: "Not that unique."
       story: "The tomb of Pennut, a high official of Ramesses VI who was Deputy of Wawat (Lower Nubia). One scene shows the king rewarding him, and another mentions the Temple of Derr nearby. It was rescued from Aniba in 1964."
 ---
