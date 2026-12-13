@@ -1,0 +1,55 @@
+---
+// "Our recommendation": the four options, with the one we suggest for this site ticked.
+import { VERDICT_LABELS, VERDICT_MEANINGS, type VerdictKey } from '~/lib/rubric';
+
+interface Props {
+  verdict: VerdictKey | '';
+  /** One plain sentence on why this option was chosen. */
+  reason?: string;
+}
+const { verdict, reason } = Astro.props;
+---
+
+<div class="rec" role="group" aria-label="Our recommendation">
+  <h3>Our recommendation</h3>
+  <ul>
+    {
+      Object.entries(VERDICT_LABELS).map(([key, label]) => (
+        <li class:list={[{ here: key === verdict }]} aria-current={key === verdict ? 'true' : undefined}>
+          <span class="tick" aria-hidden="true">{key === verdict ? '✓' : ''}</span>
+          <span class={`vp v-${key}`}>{label}</span>
+          <span class="mean">{VERDICT_MEANINGS[key as VerdictKey]}</span>
+          {key === verdict && <span class="sr">This is our recommendation for this site.</span>}
+        </li>
+      ))
+    }
+  </ul>
+  {reason && <p class="why">{reason}</p>}
+</div>
+
+<style>
+  .rec { margin-top: 14px; }
+  h3 { margin: 0 0 8px; font-size: 1rem; color: var(--lapis); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  li {
+    display: grid; grid-template-columns: 24px auto minmax(0, 1fr); gap: 10px; align-items: center;
+    padding: 7px 10px; border-radius: 10px; font-size: 0.88rem; color: var(--ink-soft); opacity: 0.72;
+  }
+  li.here { opacity: 1; background: #fff; box-shadow: 0 0 0 2px var(--gold); color: var(--ink); }
+  .tick {
+    width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700;
+    border: 1.5px solid var(--papyrus-dark);
+  }
+  li.here .tick { background: var(--gold); border-color: var(--gold); color: var(--lapis-dark); }
+  .vp { font-weight: 700; font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; display: inline-block; min-width: 118px; text-align: center; justify-self: start; }
+  .vp.v-unmissable { background: var(--gold); color: var(--lapis-dark); }
+  .vp.v-worth-it { background: var(--lapis); color: var(--papyrus); }
+  .vp.v-enthusiasts { background: #fff; color: var(--lapis); border: 1px solid var(--lapis); }
+  .vp.v-if-you-have-time { background: #fff; color: var(--ink-soft); border: 1px solid var(--ink-soft); }
+  .why { margin: 8px 0 0 !important; font-size: 0.88rem; color: var(--ink-soft); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 520px) {
+    li { grid-template-columns: 24px minmax(0, 1fr); }
+    .mean { grid-column: 2; }
+  }
+</style>

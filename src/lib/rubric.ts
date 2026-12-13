@@ -25,6 +25,14 @@ export const VERDICT_LABELS = {
 } as const;
 export type VerdictKey = keyof typeof VERDICT_LABELS;
 
+/** What each recommendation means, in plain words. */
+export const VERDICT_MEANINGS: Record<VerdictKey, string> = {
+  unmissable: 'Go out of your way for this.',
+  'worth-it': 'Include it if you’re in the area.',
+  enthusiasts: 'Worth the effort if you love this kind of site.',
+  'if-you-have-time': 'A good extra if your day allows.',
+};
+
 /** True once all seven criteria have a score. */
 export const isScored = (s: Scores | undefined): s is Required<Scores> =>
   !!s && CRITERIA.every((c) => typeof s[c.key] === 'number');
@@ -50,9 +58,9 @@ export function verdictReason(s: Required<Scores>): string {
   const reward = rewardScore(s);
   const v = verdictFromScores(s);
   if (v === 'unmissable')
-    return reward >= 4 ? 'Reward of 4.0 or more.' : 'A 5 for scale or uniqueness, whatever the effort.';
-  if (v === 'worth-it') return 'Reward of 3.0–3.9, and reasonably easy to get to.';
+    return reward >= 4 ? 'Average rating of 4.0 or more.' : 'A 5 for scale or uniqueness, whatever the effort.';
+  if (v === 'worth-it') return 'Average rating of 3.0 to 3.9, and reasonably easy to get to.';
   if (v === 'enthusiasts')
-    return reward >= 3 ? 'Good reward, but it takes real effort to get there.' : 'One standout feature makes it worth it for some.';
-  return 'Lower reward for the effort. Worth it if your days allow.';
+    return reward >= 3 ? 'Good average rating, but it takes real effort to get there.' : 'One standout rating (4 or more) makes it worth it for some.';
+  return 'Lower average rating for the effort of getting there.';
 }

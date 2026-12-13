@@ -11,6 +11,7 @@ import ScoringGuide from '~/components/trip-pass/ScoringGuide.astro';
 import { regionBySlug } from '~/data/regions';
 import { getSites, isVisible, verdictOf } from '~/lib/sites';
 import { CRITERIA, isScored, rewardScore, verdictReason } from '~/lib/rubric';
+import Recommendation from '~/components/trip-pass/Recommendation.astro';
 
 const site = await getEntry('sites', Astro.params.slug!);
 if (!site || !isVisible(site)) return Astro.rewrite('/404');
@@ -91,6 +92,7 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
           </div>
           {
             unlocked && (
+              <>
               <div class="score-box">
                 {scored ? (
                   <>
@@ -99,11 +101,16 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
                         <span class="score-num">{rewardScore(full)}</span>
                         <span class="score-of">/ 5</span>
                       </div>
-                      <span class="score-cap">Reward score</span>
+                      <span class="score-cap">
+                        {d.monuments.length > 1 ? 'Average rating for the monuments at this site' : 'Average rating for this site'}
+                      </span>
                     </div>
                     <div class="score-right">
+                      <span class="score-access">
+                        Getting there <b>{full.access} / 5</b>
+                      </span>
                       <button type="button" class="how-btn" data-open-scores>
-                        See how this score is calculated
+                        See how this is calculated
                       </button>
                     </div>
                   </>
@@ -111,6 +118,8 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
                   <p class="sub">Not scored yet. The scores appear here once we've agreed them.</p>
                 )}
               </div>
+              {scored && <Recommendation verdict={verdict} reason={verdictReason(full)} />}
+              </>
             )
           }
         </div>
@@ -127,7 +136,7 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
           )
         ) : (
           <div class="paywall card">
-            <h2>Our honest verdict is part of the trip pass</h2>
+            <h2>Our honest recommendation is part of the trip pass</h2>
             <p>
               The scores, what it's really like to be there, and the practical details. One pass covers every site in
               Egypt for a year.
@@ -194,8 +203,8 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
           ))}
         </div>
         <p class="calc">
-          The reward score ({rewardScore(full)}) is the average of the first six criteria. Getting there ({full.access}) is
-          scored separately, and together they give the verdict.
+          The average rating ({rewardScore(full)}) is the average of the first six criteria. Getting there ({full.access}) is
+          scored separately, and together they give our recommendation.
         </p>
       </dialog>
     )
@@ -431,7 +440,8 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
     align-items: center;
   }
   .score-left {
-    flex: 0 0 auto;
+    flex: 1 1 200px;
+    min-width: 0;
   }
   .score-right {
     flex: 1 1 200px;
@@ -488,8 +498,10 @@ Astro.response.headers.set('Cache-Control', unlocked && !d.free ? 'private, no-s
     font-size: 0.9rem;
     cursor: pointer;
   }
-  .how-btn:hover {
-    background: var(--lapis-dark);
+  @media (hover: hover) {
+    .how-btn:hover {
+      background: var(--lapis-dark);
+    }
   }
   .scores-dialog {
     width: min(560px, 92vw);

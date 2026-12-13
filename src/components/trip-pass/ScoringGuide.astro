@@ -1,12 +1,12 @@
 ---
-// "How to read our ratings": shown on each site page, where the scores and verdict actually appear.
+// "How to read our ratings": shown on each site page, where the scores and recommendation actually appear.
 import { CRITERIA, VERDICT_LABELS, isScored, rewardScore, type VerdictKey } from '~/lib/rubric';
 
 interface Props {
   title: string;
   verdict: VerdictKey | '';
   scores?: Parameters<typeof isScored>[0];
-  /** Show this site's own reward score (only for visitors who can see scores). */
+  /** Show this site's own average rating (only for visitors who can see scores). */
   showScore?: boolean;
 }
 const { title, verdict, scores, showScore = false } = Astro.props;
@@ -21,10 +21,10 @@ const BLURB: Record<string, string> = {
   story: 'The human or dramatic hook that makes it matter.',
 };
 const RULES: Record<string, string> = {
-  unmissable: 'Reward 4.0 or more, or a perfect 5 for scale or uniqueness.',
-  'worth-it': 'Reward 3.0 to 3.9, and reasonably easy to reach.',
-  enthusiasts: 'Good reward but hard to reach, or one standout feature.',
-  'if-you-have-time': 'Lower reward for the effort.',
+  unmissable: 'Average rating of 4.0 or more, or a perfect 5 for scale or uniqueness.',
+  'worth-it': 'Average rating of 3.0 to 3.9, and reasonably easy to reach.',
+  enthusiasts: 'Good average rating but hard to reach, or one rating of 4 or more.',
+  'if-you-have-time': 'Lower average rating for the effort.',
 };
 const reward = showScore && isScored(scores) ? rewardScore(scores) : null;
 ---
@@ -43,9 +43,9 @@ const reward = showScore && isScored(scores) ? rewardScore(scores) : null;
     </div>
     <div class="col">
       <span class="n" aria-hidden="true">2</span>
-      <h3>The reward score</h3>
+      <h3>The average rating</h3>
       <p>
-        The six ratings are averaged into one reward score.{
+        The six ratings are averaged into one rating for the site.{
           reward !== null && (
             <>
               {' '}
@@ -57,13 +57,13 @@ const reward = showScore && isScored(scores) ? rewardScore(scores) : null;
     </div>
     <div class="col">
       <span class="n" aria-hidden="true">3</span>
-      <h3>The verdict</h3>
-      <p>The reward score plus how hard the site is to reach gives you a plain verdict, from Unmissable to If you have time.</p>
+      <h3>Our recommendation</h3>
+      <p>The average rating plus how hard the site is to reach tells you who the site suits, from Unmissable to If you have time.</p>
     </div>
   </div>
 
   <details>
-    <summary>See the six ratings and the four verdicts</summary>
+    <summary>See the six ratings and how we decide our recommendation</summary>
     <div class="detail">
       <ul class="crit">
         {
@@ -77,10 +77,10 @@ const reward = showScore && isScored(scores) ? rewardScore(scores) : null;
         }
       </ul>
       <div class="side">
-        <h4>Reward score and verdict</h4>
+        <h4>How we decide</h4>
         <p class="fine">
-          The reward score is the average of the six ratings. <strong>Getting there</strong> is scored separately: it doesn’t
-          change the reward score, but it does shape the verdict.
+          The average rating is the average of the six ratings. <strong>Getting there</strong> is scored separately: it doesn’t
+          change the average rating, but it does shape our recommendation.
         </p>
         <ul class="vlist">
           {

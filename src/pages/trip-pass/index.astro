@@ -27,12 +27,12 @@ const data = {
 };
 ---
 
-<Layout tripPass wide title="Explore sites" description="Our honest verdict on every major site in Egypt. Choose a region to see its sites.">
+<Layout tripPass wide title="Explore sites" description="Our honest recommendation on every major site in Egypt. Choose a region to see its sites.">
   <section class="intro">
     <span class="eyebrow">Explore</span>
     <h1>Find the sites worth your time</h1>
     <p class="lede">
-      Honest, first-hand verdicts on Egypt’s temples, tombs and pyramids. Choose a region to see what’s there.
+      Honest, first-hand recommendations on Egypt’s temples, tombs and pyramids. Choose a region to see what’s there.
     </p>
     {
       Astro.locals.isOwner && (
@@ -116,7 +116,7 @@ const data = {
       </div>
       <button type="button" class="link" id="tp-change">↑ Choose a different region</button>
     </div>
-    <p class="how-hint">Open a site to see our verdict and how our 1 to 5 ratings work.</p>
+    <p class="how-hint">Open a site to see our recommendation and how our 1 to 5 ratings work.</p>
 
     <div class="results">
       <p id="tp-empty" class="card empty" hidden>
@@ -225,7 +225,7 @@ const data = {
     const thumb = c.thumb
       ? `<img src="${esc(c.thumb)}" alt="" loading="lazy" />`
       : `<span class="no-footage">Footage coming</span>`;
-    const reward = c.reward !== null ? `<span class="rw" title="Reward score">${c.reward}</span>` : '';
+    const reward = c.reward !== null ? `<span class="rw" title="Average rating">${c.reward}</span>` : '';
     return `<article class="site card" id="card-${esc(c.id)}" data-card="${esc(c.id)}">
       <a class="thumb" href="/trip-pass/sites/${esc(c.id)}" tabindex="-1" aria-hidden="true">${thumb}</a>
       <div class="body">
