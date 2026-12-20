@@ -12,7 +12,9 @@ gettingThere: "Three ways from Aswan: a short flight, a road transfer of about 5
 tip: "Come back in the late afternoon, when the tour groups have gone and the temple is almost empty."   # DRAFT, from Rick's own visit: edit in your own words
 timeNeeded: "1–1.5 hrs"   # rough placeholder, confirm
 summary: "Ramesses II's Great Temple, carved straight into a sandstone cliff more than 3,200 years ago: a 30 m facade with four 20 m seated colossi, a great hall lined with eight statues of the king, the Battle of Kadesh on the wall, and a sanctuary the sun lights twice a year. In the 1960s it was cut into more than a thousand blocks and rebuilt on higher ground to escape Lake Nasser."
-videos: []              # TODO: add the new Great Temple video, e.g. - { id: "VIDEO_ID", year: 2026 }. The old 2023 public cut was 0HtyYxorMac (it covered both temples).
+videos:
+  - { id: "y7mJTBd5z_I", year: 2026 }
+# The old 2023 public cut was 0HtyYxorMac (it covered both temples).
 ---
 
 ## What it's like to be there
