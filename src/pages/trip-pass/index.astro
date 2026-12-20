@@ -176,6 +176,17 @@ const data = {
           </p>
           <p class="map-note">Click a site to open it. Distances are approximate. Schematic only, not to scale.</p>
         </aside>
+        <!-- Abu Simbel: the two temples stand side by side, so a notes panel takes the map's place. DRAFT wording: Rick to check and edit. -->
+        <aside id="tp-notes" class="lake-map notes card" aria-labelledby="notes-title" hidden>
+          <h2 id="notes-title">Visiting both temples</h2>
+          <p class="map-sub">The two temples stand side by side on the same cliff, so one visit covers both.</p>
+          <ul class="notes-list">
+            <li><strong>How long</strong> Allow about 2 hours for both.</li>
+            <li><strong>Our order</strong> We saw the Great Temple first, then the Small Temple.</li>
+            <li><strong>Getting there</strong> A short flight from Aswan, a road transfer of about 5 hours, or a Lake Nasser cruise.</li>
+            <li><strong>Our tip</strong> Arriving by boat helps you avoid the day-trip crowds, and the late afternoon is much quieter.</li>
+          </ul>
+        </aside>
       </div>
     </div>
   </div>
@@ -228,6 +239,7 @@ const data = {
   };
 
   const LAKE_ORDER = ['new-kalabsha', 'wadi-es-sebua', 'amada'];
+  const ABU_ORDER = ['abu-simbel-great-temple-of-ramesses-ii', 'abu-simbel-small-temple-of-queen-nefertari'];
 
   // One region at a time: "picked" is what's selected, "region" is what's being shown.
   const state = { picked: '', region: '' };
@@ -299,11 +311,18 @@ const data = {
       const at = (c: Card) => (LAKE_ORDER.includes(c.id) ? LAKE_ORDER.indexOf(c.id) : LAKE_ORDER.length);
       list = [...list].sort((a, b) => at(a) - at(b));
     }
+    // On the Abu Simbel view the Great Temple comes first, then the Small Temple.
+    const abu = state.region === 'abu-simbel';
+    if (abu) {
+      const at = (c: Card) => (ABU_ORDER.includes(c.id) ? ABU_ORDER.indexOf(c.id) : ABU_ORDER.length);
+      list = [...list].sort((a, b) => at(a) - at(b));
+    }
     $('tp-order').hidden = !lake;
     $('tp-grid').innerHTML = list.map((c) => cardHtml(c, plan.includes(c.id))).join('');
-    $('tp-body').classList.toggle('has-map', lake);
+    $('tp-body').classList.toggle('has-map', lake || abu);
     const map = $('tp-map');
     map.hidden = !lake;
+    $('tp-notes').hidden = !abu;
     if (lake) {
       const shown = new Set(list.map((c) => c.id));
       map.querySelectorAll<SVGElement>('[data-pin]').forEach((p) => {
@@ -798,6 +817,25 @@ const data = {
     margin: 6px 0 0 !important;
     font-size: 0.78rem;
   }
+  .notes-list {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+  }
+  .notes-list li {
+    padding: 10px 0;
+    border-top: 1px solid var(--line, #e6dcc3);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .notes-list strong {
+    display: block;
+    color: var(--lapis);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
   .m-lake {
     fill: var(--lapis);
     opacity: 0.3;
@@ -907,6 +945,9 @@ const data = {
     }
     .lake-map {
       order: -1;
+    }
+    .lake-map.notes {
+      order: 0;
     }
     .map-canvas {
       flex: none;

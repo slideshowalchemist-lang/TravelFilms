@@ -1,7 +1,6 @@
 ---
 title: "Small Temple of Queen Nefertari"
 region: abu-simbel
-group: "Abu Simbel"
 verdict: ""            # leave blank: worked out from the scores (override only if you must)
 scores: {}              # e.g. { scale: 4, preservation: 4, colour: 1, sculpture: 2, uniqueness: 3, story: 3, access: 3 }
 free: false
